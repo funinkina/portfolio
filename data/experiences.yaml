@@ -38,7 +38,7 @@
   url: https://zyka.ai/
   location: Remote
   dateRange: April 2026 - July 2026
-  logo: ""
+  logo: "logos/zyka.png"
   responsibilities:
     - "Built and designed an **audio/image annotation platform** (**Next.js, React**) for annotators to tag large-scale multimedia datasets, architecting the **UX/UI** for high-throughput tagging workflows."
     - "Developed an **API aggregator backend** unifying multiple **LLM inference providers**, implementing **credit-based usage metering**, request routing, and rate limiting for cost-tracked inference access."
@@ -91,7 +91,7 @@
   url: https://www.nitj.ac.in/
   location: Jalandhar, Punjab
   dateRange: May 2024 - July 2024
-  logo: ""
+  logo: "logos/nitj.png"
   responsibilities:
     - "Designed, trained, and evaluated neural network models to predict waterborne diseases from 20+ real-time water quality parameters that hit **~95% predictive accuracy** through systematic hyperparameter tuning and feature engineering."
     - "Co-authored a **peer-reviewed research paper** on the model architecture, training pipeline, and experimental results, also got accepted and published in an indexed journal."

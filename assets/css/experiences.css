@@ -6,7 +6,8 @@
   --gutter: 4.75rem;
   --rail: 3rem;
   --dot-y: calc(1.5rem + 26px);
-  padding: 0.25rem 1.6rem;
+  --inset: 1rem;
+  padding: 0.5rem calc(1.6rem - var(--inset));
 }
 
 .exp-item {
@@ -14,14 +15,16 @@
   display: grid;
   grid-template-columns: var(--gutter) 1fr;
   column-gap: var(--rail);
-  padding: 1.5rem 0;
+  padding: 1.5rem var(--inset);
+  border-radius: var(--r-card);
+  transition: background-color 0.2s ease;
 }
 
 .exp-item::before,
 .exp-item::after {
   content: "";
   position: absolute;
-  left: calc(var(--gutter) + var(--rail) / 2);
+  left: calc(var(--inset) + var(--gutter) + var(--rail) / 2);
 }
 
 .exp-item::before {
@@ -170,6 +173,94 @@
 .exp-resp strong {
   color: var(--text);
   font-weight: 500;
+}
+
+/* older roles: bullets collapse behind a chevron under the location */
+.exp-body {
+  position: relative;
+  min-width: 0;
+}
+
+.exp-more {
+  padding: 0;
+  border: 0;
+}
+
+.exp-more summary {
+  position: absolute;
+  top: 1.75rem;
+  right: -0.3rem;
+  display: grid;
+  place-items: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  list-style: none;
+  cursor: pointer;
+  color: var(--text-3);
+  border-radius: var(--r-ctl);
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.exp-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.exp-more summary::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.3s ease;
+}
+
+.exp-more[open] summary::before {
+  transform: translateY(25%) rotate(225deg);
+}
+
+.exp-more summary:hover {
+  color: var(--text);
+  background-color: var(--hover-bg);
+}
+
+/* the whole row toggles (js/home.js), so the whole row lights up */
+.exp-item:has(.exp-more) {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .exp-item:has(.exp-more):hover {
+    background-color: color-mix(in srgb, var(--green) 8%, transparent);
+  }
+
+  .exp-item:has(.exp-more):hover .exp-more summary {
+    color: var(--green);
+  }
+}
+
+/* animate height where the browser can (Chromium); elsewhere it just toggles */
+@supports (interpolate-size: allow-keywords) {
+  .exp-more {
+    interpolate-size: allow-keywords;
+  }
+
+  .exp-more::details-content {
+    height: 0;
+    overflow: clip;
+    transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+  }
+
+  .exp-more[open]::details-content {
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-more summary::before,
+  .exp-more::details-content {
+    transition: none;
+  }
 }
 
 /* scroll progress: the rail fills green down to the middle of the viewport

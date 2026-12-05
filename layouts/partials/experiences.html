@@ -1,6 +1,7 @@
 {{- $key := .key | default "experiences" -}}
+{{- $detailed := .detailed | default 99 -}}
 <div class="exp-timeline glass panel">
-  {{- range $e := index hugo.Data $key }}
+  {{- range $i, $e := index hugo.Data $key }}
   <div class="exp-item{{ if in $e.dateRange "Present" }} is-current{{ end }}">
     {{- with $e.dateRange }}
     <div class="exp-when">
@@ -10,7 +11,7 @@
       {{- end -}}
     </div>
     {{- end }}
-    <div>
+    <div class="exp-body">
       <div class="exp-head">
         {{- $img := "" -}}
         {{- with $e.logo }}{{ $img = resources.Get . }}{{ end -}}
@@ -42,12 +43,15 @@
         <span class="exp-location">{{ . }}<span class="material-symbols-outlined" aria-hidden="true">location_on</span></span>
         {{- end }}
       </div>
+      {{- $collapsed := and (ge $i $detailed) (or $e.summary $e.responsibilities) }}
+      {{- if $collapsed }}<details class="exp-more"><summary aria-label="Details for {{ $e.company }}"></summary>{{ end }}
       {{- with $e.summary }}<p class="exp-summary">{{ . | markdownify }}</p>{{ end }}
       {{- with $e.responsibilities }}
       <ul class="exp-resp">
         {{- range . }}<li>{{ . | markdownify }}</li>{{ end }}
       </ul>
       {{- end }}
+      {{- if $collapsed }}</details>{{ end }}
     </div>
   </div>
   {{- end }}

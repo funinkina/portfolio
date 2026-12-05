@@ -1,4 +1,4 @@
-// Homepage interactions: local clock, stat counters, highlight tilt, copy email.
+// Homepage interactions: local clock, stat counters, highlight tilt, copy email, experience rows.
 (function () {
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -100,6 +100,17 @@
           btn.title = label;
         }, 1600);
       });
+    });
+  });
+
+  // Experience: a click anywhere on a collapsible row toggles its details
+  // (links, the chevron itself and text selections keep their own behaviour).
+  document.querySelectorAll('.exp-item').forEach(function (item) {
+    var details = item.querySelector('.exp-more');
+    if (!details) return;
+    item.addEventListener('click', function (e) {
+      if (e.target.closest('a, summary') || String(getSelection())) return;
+      details.open = !details.open;
     });
   });
 })();

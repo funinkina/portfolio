@@ -53,7 +53,8 @@
     for (var w = 0; w < weeks.length; w++) {
       if (!weeks[w].length) continue;
       var m = parseInt(weeks[w][0].date.slice(5, 7)) - 1;
-      if (m !== lastMonth) {
+      // a label in the last column has 11px of room and clips (widest month is ~20px)
+      if (m !== lastMonth && w < weeks.length - 1) {
         out += '<text x="' + (w * STEP) + '" y="12" font-size="10" fill="currentColor" opacity="0.5" font-family="inherit">' + MONTHS[m] + '</text>';
         lastMonth = m;
       }

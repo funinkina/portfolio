@@ -542,7 +542,6 @@ a.exp-logo:hover {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: -1rem;
     font-size: 0.95rem;
     color: var(--text-2);
     text-align: right;
@@ -642,7 +641,7 @@ a.exp-logo:hover {
 /* HIGHLIGHTS: the three featured projects */
 .highlights {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
 }
 
@@ -662,16 +661,70 @@ a.exp-logo:hover {
     color: inherit;
 }
 
+/* mini terminal: real commands from each project's README */
+.hl-term {
+    margin-bottom: 0.5rem;
+    padding: 0 0 0.7rem;
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    line-height: 1.75;
+    background: var(--code-background);
+    border: 1px solid var(--line);
+    border-radius: var(--r-ctl);
+    overflow: hidden;
+}
+
+.hl-term-bar {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 0.45rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.hl-term-bar i {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--line-strong);
+}
+
+.hl-term-line {
+    padding: 0 0.75rem;
+    white-space: pre;
+    overflow: hidden;
+    color: var(--text-2);
+    /* long commands run off the right edge and fade, like a narrow terminal */
+    mask-image: linear-gradient(90deg, #000 80%, transparent 97%);
+}
+
+.hl-term-line::before {
+    content: "$ ";
+    color: var(--green);
+}
+
+.highlight-card:hover .hl-term-line:last-child::after {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 1.1em;
+    margin-left: 0.3em;
+    vertical-align: text-bottom;
+    background: var(--green);
+    animation: hl-caret 1s steps(1) infinite;
+}
+
+@keyframes hl-caret {
+    50% {
+        opacity: 0;
+    }
+}
+
 .highlight-card h3 {
     font-size: 1.7rem;
     font-weight: 300;
     letter-spacing: -0.03em;
     margin: 0;
-}
-
-.highlight-card .tag {
-    color: var(--text-3);
-    font-size: 0.9rem;
 }
 
 .highlight-card p {
@@ -717,42 +770,6 @@ a.exp-logo:hover {
     transition:
         border-color 0.2s ease,
         background-color 0.2s ease;
-}
-
-.project-image-container {
-    aspect-ratio: 16 / 9;
-    overflow: hidden;
-    background: var(--glass-2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.project-image-container picture,
-.project-image-container img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    margin: 0;
-    max-height: none;
-}
-
-.project-image {
-    object-fit: cover;
-}
-
-/* GitHub's OpenGraph card is pure white; tone it down against dark glass */
-:root:not([data-theme="light"]) .project-image.is-og {
-    filter: brightness(0.82) contrast(1.05);
-}
-
-.project-placeholder {
-    font-size: 1.5rem;
-    font-weight: 200;
-    letter-spacing: -0.02em;
-    color: var(--text-3);
-    padding: 1rem;
-    text-align: center;
 }
 
 .project-details {
@@ -1009,16 +1026,13 @@ footer {
 }
 
 .footer-shortcuts {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     font-family: var(--mono);
     font-size: 0.72rem;
     color: var(--text-3);
     user-select: none;
-}
-
-.footer-shortcuts span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
 }
 
 footer a,
@@ -1051,8 +1065,13 @@ footer .pill .material-symbols-outlined {
 
 /* colophon: collapsed pill that opens into a short paragraph */
 .colophon {
-    margin: 0 0 1.2rem;
+    padding: 0;
+    border: 0;
     text-align: center;
+}
+
+.colophon[open] {
+    flex-basis: 100%;
 }
 
 .colophon summary {
@@ -1116,18 +1135,25 @@ footer .pill .material-symbols-outlined {
         scroll-padding-top: 110px;
     }
 
+    /* phone order: photo, name, role + location, intro, buttons */
     .hero {
         grid-template-columns: 1fr;
-        gap: 1.5rem;
+        gap: 0;
         margin-top: 2.5rem;
     }
 
     .hero>div {
-        grid-row: auto;
+        display: contents;
+    }
+
+    .hero-name {
+        order: -2;
+        margin-bottom: 0.8rem;
     }
 
     .hero-meta {
         order: -1;
+        margin-bottom: 1.4rem;
         justify-self: start;
         align-items: flex-start;
         text-align: left;
@@ -1138,12 +1164,12 @@ footer .pill .material-symbols-outlined {
     }
 
     .hero-avatar {
-        order: -2;
+        order: -3;
         justify-self: start;
         width: 120px;
         height: 120px;
         border-radius: var(--r-card);
-        margin: 0;
+        margin: 0 0 1.5rem;
     }
 
     .hero-actions .sep {
@@ -1341,6 +1367,10 @@ html.theme-reveal::view-transition-new(root) {
     .project-card,
     .btn {
         transition: none;
+    }
+
+    .hl-term-line::after {
+        animation: none !important;
     }
 
     html.theme-transition,
