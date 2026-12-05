@@ -5,7 +5,7 @@ toc: false
 
 {{< announcement >}}
 
-23, a Delhi kid who moved to **Bangalore** and somehow fell for the weather and the community. These days I'm building **company brain** and an **agentic OS** at [Libra](https://trylibra.ai). Off the clock I contribute to **open source** and **Linux**, ricing my desktop and building software for humans.
+23, a Delhi kid who moved to **Bangalore** and somehow fell for the weather and the community. These days I'm working on **data privacy** and **consent** at [Redacto](https://redacto.ai). Off the clock I contribute to **open source** and **Linux**, ricing my desktop and building software for humans.
 
 <!--more-->
 

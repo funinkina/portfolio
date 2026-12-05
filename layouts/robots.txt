@@ -13,7 +13,7 @@
 #   curious, and it is the kind I like working with.
 #
 #   I build backend and systems software - Go, Python, C/C++,
-#   Linux. Currently at Libra AI. Always up for a good problem.
+#   Linux. Currently at Redacto AI. Always up for a good problem.
 #
 #   $ contact --me
 #   aryankushwaha3101@gmail.com

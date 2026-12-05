@@ -20,8 +20,8 @@
         {{- end -}}
         {{- $logo := "" -}}
         {{- if $img -}}
-        {{- $sized := $img.Resize "64x64" -}}
-        {{- $logo = printf `<img src="%s" alt="" width="32" height="32" loading="lazy" decoding="async">` $sized.RelPermalink -}}
+        {{- $sized := $img.Resize "128x128" -}}
+        {{- $logo = printf `<img src="%s" alt="" width="52" height="52" loading="lazy" decoding="async">` $sized.RelPermalink -}}
         {{- else -}}
         {{- $logo = `<span class="material-symbols-outlined" aria-hidden="true">business</span>` -}}
         {{- end -}}

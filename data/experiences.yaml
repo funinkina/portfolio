@@ -1,9 +1,22 @@
+- company: Redacto AI
+  role: SDE 1
+  type: Full-time
+  url: https://redacto.ai/
+  location: Bangalore
+  dateRange: December 2026 - Present
+  logo: "logos/redacto.png"
+  responsibilities:
+    - "Building **data privacy** infrastructure: discovering and protecting **sensitive data**, and managing **user consent** across systems."
+  tech:
+    - Data Privacy
+    - Consent Management
+
 - company: Libra AI
   role: SWE 1
   type: Full-time
   url: https://trylibra.ai/
   location: HSR Layout, Bangalore
-  dateRange: July 2026 - Present
+  dateRange: July 2026 - November 2026
   logo: "logos/libra.png"
   responsibilities:
     - "Shipping core surfaces of Libra's agentic workspace (**TypeScript, React**): the **Tasks** agent UI with live run activity, plan-step navigation and inline doc/slide previews, **generative UI** in chat, an **AI slide deck generator** with 20+ themes, and an onboarding revamp. Migrated the app from React Router to **TanStack Router**."
@@ -60,7 +73,7 @@
   url: https://weya.ai
   location: Noida, Uttar Pradesh
   dateRange: Dec 2024 - Feb 2025
-  logo: ""
+  logo: "logos/weya.png"
   responsibilities:
     - "Built a real-time voice agent backend using **FastAPI and WebSockets**, scaling to **100+ concurrent connections** with stable p99 latency under load."
     - "Profiled 10+ system metrics across LLM inference and speech pipelines to track down bottlenecks and improved streaming responsiveness and reduced end-to-end latency meaningfully."
