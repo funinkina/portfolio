@@ -10,6 +10,7 @@
 (resources.Get "js/shortcuts-modal.js")
 (resources.Get "js/home.js")
 (resources.Get "js/image-zoom.js")
+(resources.Get "js/snow.js")
 | resources.Concat "js/bundle.js" | minify | fingerprint -}}
 <script defer src="{{ $bundle.RelPermalink }}"></script>
 
