@@ -29,23 +29,6 @@
 {{ partial "footer_scripts.html" . }}
 </footer>
 
-<button id="back-to-top" aria-label="Back to top" title="Back to top" class="btn glass fixed bottom-8 right-6 z-100 w-10 h-10 p-0 justify-center">
-  <span class="material-symbols-outlined" aria-hidden="true">arrow_upward</span>
-</button>
-<script>
-(function () {
-  var btn = document.getElementById('back-to-top');
-  if (!btn) return;
-  function onScroll() {
-    btn.classList.toggle('visible', (window.scrollY || 0) > 400);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  btn.addEventListener('click', function () {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-})();
-</script>
-
 <div id="terminal-overlay" aria-hidden="true" inert role="dialog" aria-label="Terminal" aria-modal="true" class="fixed inset-0 flex items-center justify-center z-10000">
   <div id="terminal-window" class="rounded-[var(--r-card)] w-[min(680px,92vw)] h-[min(460px,80vh)] bg-[#0d0d0d] shadow-[0_20px_60px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden font-['Fira_Code','Cascadia_Code','JetBrains_Mono',ui-monospace,monospace] text-sm border border-solid border-[#2a2a2a]">
     <div id="terminal-titlebar" class="bg-[#1a1a1a] pt-1.5 pb-1.5 pr-12.5 pl-3 flex items-center gap-3 [border-bottom:1px_solid_#2a2a2a] shrink-0">

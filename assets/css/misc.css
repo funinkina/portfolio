@@ -38,18 +38,6 @@
   to { transform: scaleX(1); }
 }
 
-/* BACK TO TOP BUTTON (static props + hover inlined in footer.html; JS .visible state kept) */
-#back-to-top {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-#back-to-top.visible {
-  opacity: 1;
-  pointer-events: auto;
-}
-
 /* TERMINAL EASTER EGG (static structure inlined in footer.html; JS .open state,
    ::-webkit-scrollbar, JS-generated #terminal-output p and JS-reused .terminal-prompt kept) */
 #terminal-overlay {
@@ -215,8 +203,7 @@
 /* PRINT STYLES */
 @media print {
 
-  .nav-bar,
-  #back-to-top,
+  .pill-nav,
   #reading-progress,
   #terminal-overlay,
   .single-share-button,

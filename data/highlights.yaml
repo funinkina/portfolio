@@ -1,6 +1,7 @@
 intro: "390+ stars and 2K+ users across GitHub. Three worth calling out."
 items:
   - name: OpenEffects
+    short: "webcam effects for linux, on the gpu"
     url: https://openeffects.funinkina.com
     lang: Rust
     stars: 80
@@ -11,6 +12,7 @@ items:
       - openeffectsctl react thumbs-up
     blurb: "A GTK4 app over a headless daemon with a PipeWire/GStreamer pipeline. ONNX Runtime inference dispatches to CUDA, ROCm or Vulkan for sub-50ms portrait blur, center stage, studio light and background replacement. Shipped as a Flatpak on Flathub."
   - name: DeadEnv
+    short: ".env secrets kept in the os keychain"
     url: /projects/deadenv/
     lang: Go
     stars: 16
@@ -20,6 +22,7 @@ items:
       - deadenv run myapp -- npm start
     blurb: "Replaces plaintext .env files with the OS keychain on macOS, Linux and Windows behind biometric auth. Exports are AES-256-GCM + Argon2id with error collapsing against oracle attacks, plus a git audit log."
   - name: Ricoh SP 200 driver
+    short: "a reverse-engineered printer driver for linux"
     url: /blog/reverse-engineering-a-printer-driver-for-linux/
     lang: C
     cmds:

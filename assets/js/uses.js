@@ -1,23 +1,7 @@
-// /uses: category filter, fetch rows that jump to a filter, alias terminal, package explorer.
+// /uses: alias terminal and package explorer.
 (function () {
   function radios(name) { return [].slice.call(document.querySelectorAll('input[name="' + name + '"]')); }
   function picked(name) { return document.querySelector('input[name="' + name + '"]:checked').value; }
-
-  // Toolbox: filter cards by category.
-  var cards = document.querySelectorAll('.uses-card');
-  function filterTools() {
-    var cat = picked('uses-cat');
-    cards.forEach(function (c) { c.hidden = cat && c.dataset.cat !== cat; });
-  }
-  radios('uses-cat').forEach(function (r) { r.addEventListener('change', filterTools); });
-
-  document.querySelectorAll('.uses-fetch-rows a[data-filter]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var r = document.querySelector('input[name="uses-cat"][value="' + a.dataset.filter + '"]');
-      r.checked = true;
-      filterTools();
-    });
-  });
 
   // Alias terminal: prefix-filter as you type, Tab completes the first match.
   var term = document.querySelector('.uses-term');

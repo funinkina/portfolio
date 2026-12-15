@@ -1,21 +1,9 @@
 {{- $page := .Page | default . -}}
-{{- $index := .Index | default 99 -}}
-{{- $loading := cond (le $index 2) "eager" "lazy" -}}
-{{- $priority := cond (le $index 2) "high" "" -}}
-<article class="blog-row{{ if not $page.Params.image }} no-image{{ end }}"
-    data-title="{{ $page.Title | lower }}" data-date="{{ $page.Date.Unix }}"
+<article class="blog-row" data-title="{{ $page.Title | lower }}" data-date="{{ $page.Date.Unix }}"
     data-description="{{ $page.Description | default $page.Summary | plainify | lower }}">
+    <time class="when" datetime="{{ $page.Date.Format "2006-01-02" }}">{{ lower ($page.Date.Format "Jan 2006") }}</time>
     <div class="blog-row-body">
         <h3 class="vt-title" style="--vt: post-{{ substr (md5 $page.RelPermalink) 0 10 }}"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
         {{- with or $page.Description $page.Params.subtitle }}<p>{{ . }}</p>{{ end }}
-        <div class="row-meta">
-            <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "January 2, 2006" }}</time>
-            <span>{{ or $page.ReadingTime 1 }} min read</span>
-        </div>
     </div>
-    {{- with $page.Params.image }}
-    <div class="blog-row-image">
-        {{ partial "processed-image.html" (dict "path" . "width" 480 "alt" "" "loading" $loading "fetchpriority" $priority) }}
-    </div>
-    {{- end }}
 </article>

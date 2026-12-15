@@ -39,11 +39,9 @@ ShowReadingTime = true
 ShowDate = true
 favicon = "favicon.ico"
 showAnnouncement = false
-# Material Symbols icons that are injected only via JS string literals (theme
-# toggle), so they can't be auto-detected from the template/content source.
+# Material Symbols icons that are injected only via JS string literals, so they
+# can't be auto-detected from the template/content source.
 extraMaterialIcons = [
-    "light_mode",
-    "dark_mode",
     "keyboard",
     "content_copy",
     "check",
@@ -89,3 +87,9 @@ weight = 3
 name = "Gallery"
 url = "/gallery/"
 weight = 4
+
+# Tailwind compiles app.css, which @imports the other CSS files; Hugo doesn't
+# see those as dependencies, so bust the CSS cache when any of them changes.
+[[build.cachebusters]]
+source = 'assets/css/.*\.css'
+target = 'css'

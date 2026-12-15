@@ -1,23 +1,28 @@
 ---
 title: "funinkina's corner"
 toc: false
+# timeline rows that aren't jobs; merged with data/experiences.yaml on the home page
+also:
+  - start: "2025-02"
+    text: "wrote about backend, linux and genai"
+    name: "Let's Code"
+    url: https://www.lets-code.co.in
+    role: Blogger & Backend Developer
+    location: Remote, part time
+    dateRange: Feb 2025 - Oct 2025
+    responsibilities:
+      - "Wrote technical blogs on backend systems, Linux and GenAI, and shipped an AI interview simulator and a resume analyzer that are both live and in use."
+  - start: "2023-04"
+    text: "mentored and ran workshops"
+    name: "AIML Club"
+    role: Google Developer Groups OnCampus
+    dateRange: April 2023 - Present
+    responsibilities:
+      - "Mentored students in ML, AI and Git, roughly in that order of how often things go wrong."
+      - "Led workshops on open-source contribution and version control."
+      - "Ran projects across NLP and finance."
 ---
 
 {{< announcement >}}
 
-23, a Delhi kid who moved to **Bangalore** and somehow fell for the weather and the community. These days I'm working on **data privacy** and **consent** at [Redacto](https://redacto.ai). Off the clock I contribute to **open source** and **Linux**, ricing my desktop and building software for humans.
-
-<!--more-->
-
-## Beyond work
-
-- **Blogger & Backend Developer** at [Let's Code](https://www.lets-code.co.in)  
-  *Remote, part time, Feb 2025 to Oct 2025*  
-  Wrote technical blogs on backend systems, Linux and GenAI, and shipped an AI interview simulator and a resume analyzer that are both live and in use.
-
-- **AIML Club**, Google Developer Groups OnCampus  
-  *April 2023 to present*
-
-  - Mentored students in ML, AI and Git, roughly in that order of how often things go wrong.
-  - Led workshops on open-source contribution and version control.
-  - Ran projects across NLP and finance.
+backend & systems engineer. love pushing buttons, private data, owning what you use, open source advocate, and i use {arch} btw. currently at {now}.

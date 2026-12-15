@@ -1,4 +1,5 @@
 - company: Redacto AI
+  blurb: "building data privacy and consent infra"
   role: SDE 1
   type: Full-time
   url: https://redacto.ai/
@@ -12,6 +13,7 @@
     - Consent Management
 
 - company: Libra AI
+  blurb: "shipped an agentic workspace"
   role: SWE 1
   type: Full-time
   url: https://trylibra.ai/
@@ -33,6 +35,7 @@
     - PostHog
 
 - company: Zyka AI
+  blurb: "built llm inference infra"
   role: Backend Development Intern
   type: Internship
   url: https://zyka.ai/
@@ -49,6 +52,7 @@
     - API Design
 
 - company: Superdash AI
+  blurb: "voice agent backends and edge ml"
   role: Backend Engineer Intern
   type: Internship
   url: https://superdash.ai/
@@ -68,6 +72,7 @@
     - WebSockets
 
 - company: Weya AI
+  blurb: "real-time voice agents"
   role: Python Developer Intern
   type: Internship
   url: https://weya.ai
@@ -86,6 +91,7 @@
     - Twilio
 
 - company: NIT Jalandhar
+  blurb: "published ml research"
   role: Summer Research Intern
   type: Internship
   url: https://www.nitj.ac.in/

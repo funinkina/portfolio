@@ -3,7 +3,7 @@
   function setupMobileTableOfContents() {
     const toc = document.getElementById("tableOfContentContainer");
     const tocToggle = document.querySelector(".mobile-toc-toggle");
-    const navBar = document.querySelector(".nav-bar");
+    const navBar = document.querySelector(".pill-nav");
     const mobileViewport = window.matchMedia("(max-width: 1149px)");
 
     if (!toc || !tocToggle || !navBar) {
@@ -11,15 +11,11 @@
     }
 
     const icon = tocToggle.querySelector(".material-symbols-outlined");
-    const tocMarker = document.createElement("span");
-    tocMarker.classList.add("mobile-toc-marker");
-    toc.after(tocMarker);
-
-    function setDrawerTop() {
-      const navBottom = navBar.getBoundingClientRect().bottom;
+    // drawer opens upward, just above the bottom pill
+    function setDrawerBottom() {
       document.documentElement.style.setProperty(
-        "--mobile-toc-top",
-        `${Math.ceil(navBottom + 8)}px`,
+        "--mobile-toc-bottom",
+        `${Math.ceil(window.innerHeight - navBar.getBoundingClientRect().top + 8)}px`,
       );
     }
 
@@ -34,30 +30,20 @@
         icon.innerText = isOpen ? "close" : "menu";
       }
       if (isOpen) {
-        setDrawerTop();
+        setDrawerBottom();
       }
     }
 
     function updateMobileTocState() {
-      if (!mobileViewport.matches) {
-        toc.classList.remove("is-mobile-drawer");
-        tocToggle.classList.remove("is-visible");
-        setOpen(false);
-        return;
-      }
-
-      setDrawerTop();
-      const tocMarkerBounds = tocMarker.getBoundingClientRect();
-      const navBounds = navBar.getBoundingClientRect();
-      const tocIsPastNavbar = tocMarkerBounds.top <= navBounds.bottom + 4;
-
-      toc.classList.toggle("is-mobile-drawer", tocIsPastNavbar);
-      tocToggle.classList.toggle("is-visible", tocIsPastNavbar);
-
-      if (!tocIsPastNavbar) {
-        setOpen(false);
-      }
+      const mobile = mobileViewport.matches;
+      toc.classList.toggle("is-mobile-drawer", mobile);
+      tocToggle.classList.toggle("is-visible", mobile);
+      if (!mobile) setOpen(false);
     }
+
+    window.addEventListener("resize", function () {
+      if (document.body.classList.contains("mobile-toc-open")) setDrawerBottom();
+    });
 
     tocToggle.addEventListener("click", function () {
       setOpen(!document.body.classList.contains("mobile-toc-open"));
@@ -85,8 +71,6 @@
       }
     });
 
-    window.addEventListener("scroll", window.throttle(updateMobileTocState, 100));
-    window.addEventListener("resize", window.throttle(updateMobileTocState, 100));
     if (mobileViewport.addEventListener) {
       mobileViewport.addEventListener("change", updateMobileTocState);
     } else {

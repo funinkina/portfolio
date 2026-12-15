@@ -1,6 +1,6 @@
 {{- $article := and .IsPage (not .Params.wide) -}}
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Locale }}">
+<html lang="{{ .Site.Language.Locale }}" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -84,8 +84,8 @@
     <meta name="twitter:site" content="@funinkina" />
     <meta name="twitter:creator" content="@funinkina" />
 
-    <meta name="theme-color" content="#f1f5fb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="color-scheme" content="light" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title"
       content="{{ .Site.Title }} by funinkina" />
@@ -105,26 +105,6 @@
     <title>{{ .Title }} | {{ .Site.Title }}</title>
     {{ end }}
 
-    <script>
-      (function() {
-        function getSetting() {
-          var s = localStorage.getItem('theme');
-          return (s === 'light' || s === 'dark' || s === 'system') ? s : 'system';
-        }
-        function resolve(setting) {
-          if (setting === 'system') {
-            return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-          }
-          return setting;
-        }
-        window.themeUtil = {
-          getSetting: getSetting,
-          resolve: resolve,
-          getResolved: function() { return resolve(getSetting()); }
-        };
-        document.documentElement.setAttribute('data-theme', resolve(getSetting()));
-      })();
-    </script>
 
     {{ $st := "style" -}}
     {{ $tw := resources.Get "css/app.css" | css.TailwindCSS (dict "minify"
@@ -146,14 +126,6 @@
       type="image/webp" fetchpriority="high">
     {{- end -}}
     {{- end -}}
-    {{- if .IsHome -}}
-    {{- with resources.Get "avatar.jpg" -}}
-    {{- $av1 := .Resize "128x128 webp" -}}
-    {{- $av2 := .Resize "256x256 webp" -}}
-    <link rel="preload" as="image" type="image/webp" href="{{ $av1.RelPermalink }}"
-      imagesrcset="{{ $av1.RelPermalink }} 1x, {{ $av2.RelPermalink }} 2x" fetchpriority="high">
-    {{- end -}}
-    {{- end -}}
     <script type="speculationrules">
       {"prerender": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"selector_matches": "[target], [download], [rel~=nofollow]"}}]}, "eagerness": "moderate"}]}
     </script>
@@ -161,49 +133,20 @@
 
   <body class="{{ if $article }}is-article{{ end }}">
     {{ if not .Params.nomenu }}
-    <nav
-      class="nav-bar{{ if and .IsPage .Params.toc }} has-mobile-toc{{ end }}"
-      aria-label="Site">
-      <h1><a href="{{ .Site.Home.Permalink }}" class="site-title"><span>funinkina<span class="site-suffix">'s {{ .Params.navSuffix | default (index (dict "blog" "blogs" "projects" "projects") .Section) | default "corner" }}</span></span></a></h1>
-      <ul class="menu">
-        {{ range .Site.Menus.main }}
-        {{- $active := or (eq (strings.TrimSuffix "/" .URL) (printf "/%s" $.Section)) (eq .URL $.RelPermalink) -}}
-        <li><a href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
-        {{ end }}
-      </ul>
-      <div class="nav-right">
-        <span class="nav-social">
-          {{- partialCached "social_links.html" . -}}
-          <a href="https://www.buymeacoffee.com/funinkina" target="_blank" rel="noopener" aria-label="Buy me a coffee" title="Buy me a coffee" class="icon-btn">{{ (resources.Get "icons/coffee.svg").Content | safeHTML }}</a>
-        </span>
-        {{ if and .IsPage .Params.toc }}
-        <button
-          class="mobile-toc-toggle"
-          type="button"
-          aria-label="Open table of contents"
-          aria-controls="tableOfContentContainer"
-          aria-expanded="false">
-          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-        </button>
-        {{ end }}
-        <button
-          class="theme-toggle"
-          type="button"
-          aria-label="Toggle color scheme"
-          title="Toggle color scheme">
-          <span class="material-symbols-outlined"
-            aria-hidden="true">routine</span>
-        </button>
-      </div>
+    <nav class="pill-nav" aria-label="Site">
+      <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>home</a>
+      {{- range .Site.Menus.main }}
+      {{- $active := or (eq (strings.TrimSuffix "/" .URL) (printf "/%s" $.Section)) (eq .URL $.RelPermalink) }}
+      <a href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ lower .Name }}</a>
+      {{- end }}
+      {{- if and .IsPage .Params.toc }}
+      <button class="mobile-toc-toggle" type="button" aria-label="Open table of contents"
+        aria-controls="tableOfContentContainer" aria-expanded="false">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+      {{- end }}
       {{ if $article }}<div id="reading-progress" aria-hidden="true"></div>{{ end }}
     </nav>
-    <script>
-    (function (nav) {
-      function fit() { document.documentElement.style.setProperty('--nav-h', nav.getBoundingClientRect().height + 'px'); }
-      fit();
-      new ResizeObserver(fit).observe(nav);
-    })(document.currentScript.previousElementSibling);
-    </script>
     {{ if $article }}
     <script>
     (function () {
