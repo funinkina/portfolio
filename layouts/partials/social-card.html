@@ -30,7 +30,6 @@
     <p class="sc-conn">{{ $p.connections }} connections</p>
     <ul class="sc-orgs">
       {{- with $p.company }}<li>{{ with resources.Get .logo }}<img src="{{ (.Resize "64x64 webp").RelPermalink }}" alt="">{{ end }}<span>{{ .name }}</span></li>{{ end }}
-      {{- with $p.school }}<li><span class="sc-school" aria-hidden="true"></span><span>{{ . }}</span></li>{{ end }}
     </ul>
   </div>
 </div>

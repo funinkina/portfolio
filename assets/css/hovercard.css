@@ -356,21 +356,12 @@
     white-space: nowrap;
 }
 
-.sc-li .sc-orgs img,
-.sc-li .sc-school {
+.sc-li .sc-orgs img {
     flex: none;
     width: 24px;
     height: 24px;
     margin: 0;
     border-radius: 4px;
-}
-
-/* LinkedIn's placeholder school logo: two overlapping circles */
-.sc-li .sc-school {
-    background:
-        radial-gradient(circle at 63% 40%, #8fa9c4 0 30%, transparent 31%),
-        radial-gradient(circle at 30% 72%, #56687a 0 20%, transparent 21%),
-        #e1dcd5;
 }
 
 /* GitHub: Primer hovercard */
@@ -611,36 +602,39 @@
         rgba(255, 255, 255, 0.35);
 }
 
-/* clock card: the sun (or moon) on a day arc */
-.hc-clock svg {
+/* clock card: a small sky for the hour (home.js), bleeding to the card's edges like a cover */
+.hovercard:has(.hc-clock) {
+    width: 15rem;
+}
+
+.hc-clock .hc-sky {
     display: block;
-    width: 120px;
-    margin: 0 0 0.5rem;
-    overflow: visible;
+    width: calc(100% + 1.7rem);
+    height: auto;
+    margin: -0.75rem -0.85rem 0.7rem;
+    border-radius: 10px 10px 0 0;
 }
 
-.hc-clock .arc {
-    fill: none;
-    stroke: var(--line-strong);
-    stroke-width: 1.5;
-    stroke-dasharray: 3 4;
+.hc-clock-time {
+    display: flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    line-height: 1.1;
 }
 
-.hc-clock line {
-    stroke: var(--text-3);
-    stroke-width: 1.5;
+.hc-clock-time b {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
 }
 
-.hc-clock circle {
-    fill: #f5b301;
-    stroke: #fff;
-    stroke-width: 2;
+.hc-clock-time span {
+    font-size: 0.78rem;
+    color: var(--text-3);
 }
 
-.hc-clock.is-night circle {
-    fill: #c9cdd6;
-}
-
-.hc-clock .hc-meta {
-    margin-top: 0.35rem;
+.hc-clock .hc-text {
+    margin-top: 0.3rem;
 }
