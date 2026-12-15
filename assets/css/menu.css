@@ -43,7 +43,7 @@
     pointer-events: none;
 }
 
-/* lift links above the sheen and the active indicator */
+/* lift links above the sheen */
 .pill-nav > a,
 .pill-nav > button {
     position: relative;
@@ -62,56 +62,6 @@
 .pill-nav a:hover {
     color: var(--text);
     text-decoration: none;
-}
-
-.pill-nav a[aria-current="page"] {
-    color: var(--text);
-    font-weight: 600;
-}
-
-/* the active highlight is its own element, anchored to the current link, so the
-   view transition can slide it from the old page's link to the new one */
-.pill-indicator {
-    position: absolute;
-    border-radius: 999px;
-    background: rgba(0, 0, 0, 0.06);
-    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
-    pointer-events: none;
-    view-transition-name: pill-indicator;
-}
-
-@supports (anchor-name: --a) {
-    .pill-nav a[aria-current="page"] {
-        anchor-name: --pill-active;
-    }
-
-    .pill-indicator {
-        position-anchor: --pill-active;
-        top: anchor(top);
-        bottom: anchor(bottom);
-        left: anchor(left);
-        right: anchor(right);
-    }
-}
-
-/* no anchor positioning (older Safari/Firefox): highlight the link itself */
-@supports not (anchor-name: --a) {
-    .pill-indicator {
-        display: none;
-    }
-
-    .pill-nav a[aria-current="page"] {
-        background: rgba(0, 0, 0, 0.06);
-    }
-}
-
-.pill-nav:not(:has([aria-current])) .pill-indicator {
-    display: none;
-}
-
-::view-transition-group(pill-indicator) {
-    animation-duration: 0.45s;
-    animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1);
 }
 
 /* the pill itself doesn't fade between pages */

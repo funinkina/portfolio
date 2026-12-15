@@ -3,38 +3,6 @@
 {{ if .IsHome }}
 {{ partial "home.html" . }}
 
-{{ else if eq .Section "blog" }}
-<div class="page-head">
-    <h1>Writing</h1>
-    <p>{{ len .RegularPages }} posts on Linux, systems programming, voice agents
-        and the odd opinion. Also available <a href="{{ "/index.xml" | relURL
-            }}">as RSS</a>.</p>
-</div>
-{{ .Content }}
-{{ partial "section-search.html" . }}
-<h2 class="sr-only">All posts</h2>
-<div class="post-rows blog-list-clean">
-    {{ range $i, $p := .RegularPages.ByDate.Reverse }}{{ partial "blog_row.html"
-    (dict "Page" $p "Index" $i) }}{{ end }}
-</div>
-<script defer src="{{ relURL "/js/section-filter.js" }}"></script>
-
-{{ else if eq .Section "projects" }}
-<div class="page-head">
-    <h1>Projects</h1>
-    <p>{{ len .RegularPages }} things I built because I wanted them to exist,
-        with a write-up for each. Source is on <a
-            href="https://github.com/funinkina" target="_blank"
-            rel="noopener">GitHub</a>.</p>
-</div>
-{{ .Content }}
-{{ partial "section-search.html" . }}
-<h2 class="sr-only">All projects</h2>
-<div class="post-rows project-grid">
-    {{ range .RegularPages }}{{ partial "project_card.html" . }}{{ end }}
-</div>
-<script defer src="{{ relURL "/js/section-filter.js" }}"></script>
-
 {{ else }}
 <div class="page-head"><h1>{{ .Title }}</h1></div>
 {{ .Content }}

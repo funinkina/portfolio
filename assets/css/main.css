@@ -340,9 +340,7 @@ footer .pill:hover,
 .icon-btn:hover,
 .menu a:hover,
 .mobile-toc-toggle:hover,
-#section-search-clear:hover,
-.shortcuts-modal-close:hover,
-.sort-option:hover {
+.shortcuts-modal-close:hover {
     color: var(--text);
     background-color: var(--hover-bg);
     text-decoration: none;
@@ -409,7 +407,6 @@ footer .pill:hover,
 
 /* legacy hook: older partial CSS + inline templates still add `aero` */
 .aero,
-#section-search-clear,
 .copy-code-button,
 .single-share-button {
     background-image: var(--aero-gloss);
@@ -634,6 +631,7 @@ html:has(.home) {
 
 body:has(.home) {
     padding-top: 0;
+    padding-bottom: 2rem; /* no pill on home */
 }
 
 .home > section {
@@ -654,7 +652,6 @@ body:has(.home) {
 /* the footer is the last snap point, so it stays reachable */
 .home ~ footer {
     scroll-snap-align: end;
-    scroll-margin-bottom: 5.5rem; /* clear the bottom pill */
 }
 
 /* scroll cue: a mouse outline whose wheel dot rolls up, like a scroll-down flick */
@@ -803,19 +800,23 @@ body:has(.home) {
     text-decoration: underline;
 }
 
-.rows a.post {
-    font-weight: 400;
+.inline-list a {
+    white-space: nowrap;
 }
 
-.rows a.more,
-.rows a.more:visited {
-    font-weight: 400;
+.inline-list .dot {
+    margin: 0 0.1em;
+    color: var(--text-3);
+}
+
+.home-aside {
+    margin-top: 1.25rem;
     font-size: 0.9rem;
     color: var(--text-3);
 }
 
-.rows a.more::after {
-    content: " \2192";
+.rows a.post {
+    font-weight: 400;
 }
 
 .rows-head {
@@ -1158,7 +1159,6 @@ span.inline-logo svg {
     .glass,
     .btn,
     .aero,
-    #section-search-clear,
     .copy-code-button,
     .single-share-button {
         background-image: none;

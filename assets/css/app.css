@@ -5,7 +5,6 @@
 @import "./assets/css/main.css" layer(base);
 @import "./assets/css/menu.css" layer(base);
 @import "./assets/css/images.css" layer(base);
-@import "./assets/css/search.css" layer(base);
 @import "./assets/css/box.css" layer(base);
 @import "./assets/css/tables.css" layer(base);
 @import "./assets/css/misc.css" layer(base);

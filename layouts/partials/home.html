@@ -78,7 +78,11 @@
         <span><a href="{{ .url }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ lower .name }}</a> {{ .short }}</span></li>
       {{- end }}
       {{- with site.GetPage "section" "projects" }}
-      <li><span class="when"></span><a class="more" href="{{ .RelPermalink }}">all {{ len .RegularPages }} projects</a></li>
+      {{- $featured := slice }}{{ range hugo.Data.highlights.items }}{{ $featured = $featured | append .url }}{{ end }}
+      <li><span class="when">more</span>
+        <span class="inline-list">
+          {{- range $i, $p := where .RegularPages.ByDate.Reverse "RelPermalink" "not in" $featured }}{{ if $i }}&nbsp;<span class="dot">·</span> {{ end }}<a href="{{ $p.RelPermalink }}">{{ lower $p.Title }}</a>{{ end -}}
+        </span></li>
       {{- end }}
     </ol>
   </section>
@@ -87,13 +91,13 @@
     {{- with site.GetPage "section" "blog" }}
     <h2 class="rows-head">writing</h2>
     <ol class="rows">
-      {{- range first 5 .RegularPages.ByDate.Reverse }}
+      {{- range .RegularPages.ByDate.Reverse }}
       <li><time class="when" datetime="{{ .Date.Format "2006-01-02" }}">{{ lower (.Date.Format "Jan 2006") }}</time>
-        <a class="post" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        <a class="post vt-title" style="--vt: post-{{ substr (md5 .RelPermalink) 0 10 }}" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
       {{- end }}
-      <li><span class="when"></span><a class="more" href="{{ .RelPermalink }}">all {{ len .RegularPages }} posts</a></li>
     </ol>
     {{- end }}
+    <p class="indent home-aside">and some <a href="{{ "/gallery/" | relURL }}">photos</a> i've taken.</p>
 
   </section>
 </div>

@@ -1,9 +1,0 @@
-<article class="project-card blog-row" data-title="{{ .Title | lower }}" data-date="{{ .Date.Unix }}"
-    data-description="{{ .Description | default .Summary | plainify | lower }}">
-    <time class="when" datetime="{{ .Date.Format "2006-01-02" }}">{{ lower (.Date.Format "Jan 2006") }}</time>
-    <div class="blog-row-body">
-        <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-        <p>{{ .Description | default .Params.subtitle | default .Summary | plainify }}</p>
-        {{- with .Params.tags }}<p class="row-tags">{{ delimit . " · " }}</p>{{ end }}
-    </div>
-</article>

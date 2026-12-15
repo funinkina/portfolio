@@ -132,7 +132,7 @@
   </head>
 
   <body class="{{ if $article }}is-article{{ end }}">
-    {{ if not .Params.nomenu }}
+    {{ if not (or .IsHome .Params.nomenu) }}
     {{- /* liquid glass: noise-driven displacement of what's behind the pill.
        backdrop-filter: url() only renders in Chromium (navigator.userAgentData is
        Chromium-only); other browsers keep the blur + highlights. */}}
@@ -145,12 +145,7 @@
     </svg>
     <script>if (navigator.userAgentData) document.documentElement.classList.add('svg-glass');</script>
     <nav class="pill-nav" aria-label="Site">
-      <span class="pill-indicator" aria-hidden="true"></span>
-      <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>home</a>
-      {{- range .Site.Menus.main }}
-      {{- $active := or (eq (strings.TrimSuffix "/" .URL) (printf "/%s" $.Section)) (eq .URL $.RelPermalink) }}
-      <a href="{{ .URL | relURL }}"{{ if $active }} aria-current="page"{{ end }}>{{ lower .Name }}</a>
-      {{- end }}
+      <a href="{{ "/" | relURL }}">home</a>
       {{- if and .IsPage .Params.toc }}
       <button class="mobile-toc-toggle" type="button" aria-label="Open table of contents"
         aria-controls="tableOfContentContainer" aria-expanded="false">

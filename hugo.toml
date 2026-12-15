@@ -60,24 +60,6 @@ weight = 100
 [permalinks]
 blog = "/blog/:slug/"
 
-[menu]
-# [[menu.main]]
-# name = "🏠 HOME"
-# url = "/"
-# weight = 1
-[[menu.main]]
-name = "Blog"
-url = "/blog/"
-weight = 1
-[[menu.main]]
-name = "Projects"
-url = "/projects/"
-weight = 2
-[[menu.main]]
-name = "Gallery"
-url = "/gallery/"
-weight = 3
-
 # Tailwind compiles app.css, which @imports the other CSS files; Hugo doesn't
 # see those as dependencies, so bust the CSS cache when any of them changes.
 [[build.cachebusters]]

@@ -22,11 +22,11 @@
     } else if (key === "b") {
       e.preventDefault();
       e.stopPropagation();
-      window.location.href = "/blog/";
+      window.location.href = "/#writing";
     } else if (key === "p") {
       e.preventDefault();
       e.stopPropagation();
-      window.location.href = "/projects/";
+      window.location.href = "/#projects";
     } else if (key === "t") {
       e.preventDefault();
       e.stopPropagation();

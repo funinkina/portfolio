@@ -36,7 +36,7 @@
         '  ls blog         — recent posts',
         '  skills          — tech stack',
         '  cat resume      — work experience',
-        '  open <path>     — navigate   (e.g. open /blog)',
+        '  open <path>     — navigate   (e.g. open /gallery)',
         '  clear           — clear terminal',
         '  exit  /  q      — close'
       );
@@ -102,7 +102,7 @@
     },
 
     open: function (path) {
-      if (!path) return lines('usage:  open <path>   e.g.  open /blog');
+      if (!path) return lines('usage:  open <path>   e.g.  open /gallery');
       var dest = path.startsWith('/') ? path : '/' + path;
       setTimeout(function () { window.location.href = dest; }, 300);
       return lines('navigating to ' + dest + ' ...');
