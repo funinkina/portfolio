@@ -2,7 +2,7 @@
   Args: site ("x" | "linkedin" | "gmail" | "github"), p (profile dict), avatar (img src).
   An optional banner image at assets/banners/<site>.* replaces the default fill. */ -}}
 {{- $p := .p -}}
-{{- $banner := "" }}{{ with resources.GetMatch (printf "banners/%s.*" .site) }}{{ $banner = (.Fill "640x200 webp").RelPermalink }}{{ end -}}
+{{- $banner := "" }}{{ with resources.GetMatch (printf "banners/%s.*" .site) }}{{ $banner = (.Resize "960x webp").RelPermalink }}{{ end -}}
 <template class="hc">
 {{- if eq .site "x" }}
 <div class="sc sc-x">

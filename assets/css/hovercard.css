@@ -203,7 +203,7 @@
 }
 
 .sc-x .sc-banner {
-    height: 84px;
+    aspect-ratio: 3 / 1; /* X's banner shape */
     background-color: #cfd9de; /* X's empty-banner grey */
 }
 
@@ -270,7 +270,7 @@
 }
 
 .sc-li .sc-banner {
-    height: 70px;
+    aspect-ratio: 4 / 1; /* LinkedIn's cover shape */
     background-color: #a0b4b7;
     background-image: linear-gradient(135deg, #a0b4b7, #c6d3d6 60%, #dbe5e7); /* LinkedIn's default cover tone */
 }

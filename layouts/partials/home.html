@@ -32,7 +32,7 @@
   <section class="home-intro" id="intro">
     <header class="home-head">
       <h1 data-card tabindex="0"><template class="hc"><div class="sc sc-photo"><img src="{{ ((resources.Get .Site.Params.avatar).Fill "480x480 webp").RelPermalink }}" alt=""></div></template>{{ .Site.Params.author }}</h1>
-      <p>{{ lower (index (split .Site.Params.location ",") 0) }}<span class="local-time" data-card tabindex="0" hidden><template class="hc"></template><time data-tz="{{ .Site.Params.timezone | default "Asia/Kolkata" }}"></time></span></p>
+      <p><span class="nowrap"><span class="inline-logo is-svg" style="color: #a8743a" aria-hidden="true">{{ (resources.Get "icons/vidhana-soudha.svg").Content | safeHTML }}</span>{{ lower (index (split .Site.Params.location ",") 0) }}</span><span class="local-time" data-card tabindex="0" hidden><template class="hc"></template><time data-tz="{{ .Site.Params.timezone | default "Asia/Kolkata" }}"></time></span></p>
     </header>
     {{- /* {now} in the intro becomes the current company, from experiences.yaml */}}
     {{- $now := "" }}
