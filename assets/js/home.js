@@ -31,4 +31,22 @@
     tick();
     clock.hidden = false;
   }
+
+  // Section index: mark the section crossing the middle of the screen.
+  var links = document.querySelectorAll('.section-index a');
+  if (links.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) {
+          if (a.hash === '#' + e.target.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-50% 0px -50% 0px' });
+    links.forEach(function (a) {
+      var s = document.querySelector(a.hash);
+      if (s) io.observe(s);
+    });
+  }
 })();

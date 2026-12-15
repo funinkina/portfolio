@@ -26,4 +26,4 @@ also:
 
 {{< announcement >}}
 
-backend & systems engineer. love pushing buttons, private data, owning what you use, open source advocate, and i use {arch} btw. currently at {now}.
+backend & systems engineer. love pushing buttons, private data, owning what you use, open source advocate, and i use {arch} btw. currently at {now}. here are some {photos} i've taken.

@@ -4,6 +4,7 @@
 @import "tailwindcss/utilities.css" layer(utilities);
 @import "./assets/css/main.css" layer(base);
 @import "./assets/css/menu.css" layer(base);
+@import "./assets/css/hovercard.css" layer(base);
 @import "./assets/css/images.css" layer(base);
 @import "./assets/css/box.css" layer(base);
 @import "./assets/css/tables.css" layer(base);

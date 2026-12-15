@@ -13,29 +13,68 @@
 {{- end -}}
 {{- range .Params.also }}{{ $rows = $rows | append . }}{{ end -}}
 {{- $rows = sort $rows "start" "desc" -}}
+{{- /* hover card per timeline row: logo, name, role, dates · location, tech */ -}}
+{{- $cards := dict -}}
+{{- range $rows -}}
+{{- $icon := "" }}{{ with and .logo (resources.Get .logo) -}}
+{{- $src := .RelPermalink }}{{ if ne .MediaType.SubType "svg" }}{{ $src = (.Resize "64x64 webp").RelPermalink }}{{ end -}}
+{{- $icon = printf `<img src="%s" alt="">` $src }}{{ end -}}
+{{- $meta := slice }}{{ range slice .dateRange .location }}{{ with . }}{{ $meta = $meta | append . }}{{ end }}{{ end -}}
+{{- $cards = merge $cards (dict .name (partial "hovercard.html" (dict "icon" $icon "title" (.company | default .name) "sub" .role "text" (delimit (.tech | default slice) " · ") "meta" (delimit $meta " · ")))) -}}
+{{- end -}}
 
 <div class="home">
-  <section class="home-intro">
+  <nav class="section-index" aria-label="Sections">
+    {{- range slice "intro" "work" "projects" "writing" }}
+    <a href="#{{ . }}"><span>{{ . }}</span></a>
+    {{- end }}
+  </nav>
+  <section class="home-intro" id="intro">
     <header class="home-head">
-      <h1>{{ .Site.Params.author }}</h1>
+      <h1 data-card><template class="hc"><div class="sc sc-photo"><img src="{{ ((resources.Get .Site.Params.avatar).Fill "480x480 webp").RelPermalink }}" alt=""></div></template>{{ .Site.Params.author }}</h1>
       <p>{{ lower (index (split .Site.Params.location ",") 0) }}<time class="local-time" data-tz="{{ .Site.Params.timezone | default "Asia/Kolkata" }}" hidden></time></p>
     </header>
     {{- /* {now} in the intro becomes the current company, from experiences.yaml */}}
     {{- $now := "" }}
     {{- with index (where $rows "now" true) 0 }}
     {{- $icon := "" }}{{ with and .logo (resources.Get .logo) }}{{ $icon = printf `<img class="inline-logo" src="%s" alt="" width="18" height="18">` (.Resize "64x64 webp").RelPermalink }}{{ end }}
-    {{- $now = printf `<a href="%s" target="_blank" rel="noopener">%s%s</a>` .url $icon .name }}
+    {{- $now = printf `<a href="%s" target="_blank" rel="noopener" data-card>%s%s%s</a>` .url $icon .name (index $cards .name) }}
     {{- end }}
-    {{- $arch := printf `<span class="nowrap"><img class="inline-logo is-svg" src="%s" alt="">arch</span>` (resources.Get "logos/arch.svg").RelPermalink }}
-    <div class="home-lead">{{ replace (replace .Summary "{now}" $now) "{arch}" $arch | safeHTML }}</div>
+    {{- $arch := printf `<span class="nowrap" data-card>%s<img class="inline-logo is-svg" src="%s" alt="">arch</span>` (partial "fetch-card.html" .) (resources.Get "logos/arch.svg").RelPermalink }}
+    <div class="home-lead">{{ replace (replace (replace .Summary "{now}" $now) "{arch}" $arch) "{photos}" (printf `<a class="nowrap" href="%s" data-card>%s<img class="inline-logo is-svg" src="%s" alt="">photos</a>` ("/gallery/" | relURL) (partial "photos-card.html" .) (resources.Get "logos/photos.svg").RelPermalink) | safeHTML }}</div>
+    {{- /* Social links with profile hover cards styled after each site
+      (partials/social-card.html), built at build time: GitHub from its public API,
+      the X avatar from the profile's Open Graph tags (LinkedIn uses the same photo),
+      X/LinkedIn text from data/socials.yaml. Cache keys roll daily. */}}
+    {{- $day := now.Format "2006-01-02" }}
+    {{- $avatar := ((resources.Get .Site.Params.avatar).Resize "128x128 webp").RelPermalink }}
+    {{- $xAvatar := $avatar }}
+    {{- with try (resources.GetRemote "https://x.com/funinkina" (dict "key" (printf "x-profile-%s" $day) "headers" (dict "User-Agent" "Mozilla/5.0 (compatible; site-preview/1.0)"))) }}
+    {{- with .Err }}{{ warnf "x card: %s" . }}{{ else with .Value }}
+    {{- range findRESubmatch `<meta property="og:image" content="([^"]+)"` .Content 1 }}
+    {{- with try (resources.GetRemote (index . 1)) }}{{ with .Value }}{{ $xAvatar = (.Resize "128x128 webp").RelPermalink }}{{ end }}{{ end }}
+    {{- end }}{{ end }}{{ end }}
+    {{- $gh := dict "login" "funinkina" "name" .Site.Params.author }}
+    {{- $ghAvatar := $avatar }}
+    {{- with try (resources.GetRemote "https://api.github.com/users/funinkina" (dict "key" (printf "gh-user-%s" $day))) }}
+    {{- with .Err }}{{ warnf "github card: %s" . }}{{ else with .Value }}{{ $gh = . | transform.Unmarshal }}
+    {{- with try (resources.GetRemote $gh.avatar_url) }}{{ with .Value }}{{ $ghAvatar = (.Resize "128x128 webp").RelPermalink }}{{ end }}{{ end }}
+    {{- end }}{{ end }}
+    {{- $mail := "mailto:hello@funinkina.com" }}
+    {{- $social := dict
+      "twitter" (partial "social-card.html" (dict "site" "x" "p" hugo.Data.socials.x "avatar" $xAvatar))
+      "linkedin" (partial "social-card.html" (dict "site" "linkedin" "p" hugo.Data.socials.linkedin "avatar" $xAvatar))
+      "github" (partial "social-card.html" (dict "site" "github" "p" $gh "avatar" $ghAvatar))
+      "email" (partial "social-card.html" (dict "site" "gmail" "p" (dict "name" .Site.Params.author "email" (strings.TrimPrefix "mailto:" $mail)) "avatar" $xAvatar)) }}
     {{- $link := dict }}
     {{- range slice
       (dict "id" "twitter" "icon" "x" "color" "#000" "url" "https://x.com/funinkina")
-      (dict "id" "email" "icon" "email" "color" "#5c5c5c" "url" "mailto:aryankushwaha3101@gmail.com")
+      (dict "id" "email" "icon" "email" "color" "#5c5c5c" "url" $mail)
       (dict "id" "linkedin" "icon" "linkedin" "color" "#0a66c2" "url" "https://www.linkedin.com/in/funinkina")
       (dict "id" "github" "icon" "github" "color" "#181717" "url" "https://github.com/funinkina") }}
     {{- $ext := cond (hasPrefix .url "http") ` target="_blank" rel="noopener"` "" }}
-    {{- $link = merge $link (dict .id (printf `<a class="nowrap" href="%s"%s><span class="inline-logo is-svg" style="color: %s" aria-hidden="true">%s</span>%s</a>` .url $ext .color (resources.Get (printf "icons/%s.svg" .icon)).Content .id)) }}
+    {{- $svg := (resources.Get (printf "icons/%s.svg" .icon)).Content }}
+    {{- $link = merge $link (dict .id (printf `<a class="nowrap" href="%s"%s data-card>%s<span class="inline-logo is-svg" style="color: %s" aria-hidden="true">%s</span>%s</a>` .url $ext (index $social .id) .color $svg .id)) }}
     {{- end }}
     <p class="home-links">
       reach out on {{ $link.twitter | safeHTML }}, {{ $link.email | safeHTML }} or {{ $link.linkedin | safeHTML }}
@@ -50,7 +89,7 @@
       {{- range $rows }}
       <li>
         <details name="work">
-          <summary>
+          <summary data-card>{{ index $cards .name | safeHTML }}
             <span class="when{{ if .now }} is-now{{ end }}">{{ if .now }}now{{ else }}{{ substr .start 0 4 }}{{ end }}</span>
             {{- with and .logo (resources.Get .logo) }}
             {{- $svg := eq .MediaType.SubType "svg" }}<img class="logo{{ if $svg }} is-svg{{ end }}" src="{{ if $svg }}{{ .RelPermalink }}{{ else }}{{ (.Resize "64x64 webp").RelPermalink }}{{ end }}" alt="" width="20" height="20" loading="lazy">
@@ -74,14 +113,15 @@
     <ol class="rows">
       {{- range hugo.Data.highlights.items }}
       {{- $ext := hasPrefix .url "http" }}
-      <li><span class="when">{{ lower .lang }}</span>
+      <li data-card>{{ partial "hovercard.html" (dict "image" (partial "cover.html" (index (where site.RegularPages "RelPermalink" .url) 0)) "title" .name "sub" (delimit (complement (slice "") (slice .lang (cond (isset . "stars") (printf "★ %v" .stars) ""))) " · ") "text" .blurb) }}
+        <span class="when">{{ lower .lang }}</span>
         <span><a href="{{ .url }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ lower .name }}</a> {{ .short }}</span></li>
       {{- end }}
       {{- with site.GetPage "section" "projects" }}
       {{- $featured := slice }}{{ range hugo.Data.highlights.items }}{{ $featured = $featured | append .url }}{{ end }}
       <li><span class="when">more</span>
         <span class="inline-list">
-          {{- range $i, $p := where .RegularPages.ByDate.Reverse "RelPermalink" "not in" $featured }}{{ if $i }}&nbsp;<span class="dot">·</span> {{ end }}<a href="{{ $p.RelPermalink }}">{{ lower $p.Title }}</a>{{ end -}}
+          {{- range $i, $p := where .RegularPages.ByDate.Reverse "RelPermalink" "not in" $featured }}{{ if $i }}&nbsp;<span class="dot">·</span> {{ end }}<a href="{{ $p.RelPermalink }}" data-card>{{ partial "hovercard.html" (dict "image" (partial "cover.html" $p) "title" $p.Title "sub" (delimit (first 3 ($p.Params.tags | default slice)) " · ") "text" ($p.Params.subtitle | default $p.Description) "meta" (lower ($p.Date.Format "Jan 2006"))) }}{{ lower $p.Title }}</a>{{ end -}}
         </span></li>
       {{- end }}
     </ol>
@@ -92,12 +132,12 @@
     <h2 class="rows-head">writing</h2>
     <ol class="rows">
       {{- range .RegularPages.ByDate.Reverse }}
-      <li><time class="when" datetime="{{ .Date.Format "2006-01-02" }}">{{ lower (.Date.Format "Jan 2006") }}</time>
+      <li data-card>{{ partial "hovercard.html" (dict "image" (partial "cover.html" .) "title" .Title "sub" (printf "%s · %d min read" (lower (.Date.Format "Jan 2, 2006")) .ReadingTime) "text" (.Params.subtitle | default .Description)) }}
+        <time class="when" datetime="{{ .Date.Format "2006-01-02" }}">{{ lower (.Date.Format "Jan 2006") }}</time>
         <a class="post vt-title" style="--vt: post-{{ substr (md5 .RelPermalink) 0 10 }}" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
       {{- end }}
     </ol>
     {{- end }}
-    <p class="indent home-aside">and some <a href="{{ "/gallery/" | relURL }}">photos</a> i've taken.</p>
 
   </section>
 </div>

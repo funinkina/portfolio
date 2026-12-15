@@ -1,0 +1,61 @@
+{{- /* Profile hover card styled after the site it links to (see hovercard.css).
+  Args: site ("x" | "linkedin" | "gmail" | "github"), p (profile dict), avatar (img src).
+  An optional banner image at assets/banners/<site>.* replaces the default fill. */ -}}
+{{- $p := .p -}}
+{{- $banner := "" }}{{ with resources.GetMatch (printf "banners/%s.*" .site) }}{{ $banner = (.Fill "640x200 webp").RelPermalink }}{{ end -}}
+<template class="hc">
+{{- if eq .site "x" }}
+<div class="sc sc-x">
+  <div class="sc-banner"{{ with $banner }} style="background-image:url({{ . }})"{{ end }}></div>
+  <img class="sc-avatar" src="{{ .avatar }}" alt="">
+  <div class="sc-body">
+    <b class="sc-name">{{ $p.name }}{{ if $p.verified }}<svg class="sc-badge" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1d9bf0" d="M12 1.5l2.4 1.9 3-.4 1.1 2.8 2.8 1.1-.4 3 1.9 2.4-1.9 2.4.4 3-2.8 1.1-1.1 2.8-3-.4L12 22.5l-2.4-1.9-3 .4-1.1-2.8-2.8-1.1.4-3L1.2 12l1.9-2.4-.4-3 2.8-1.1L6.6 3l3 .4z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.8 12.3l2.8 2.8 5.6-6"/></svg>{{ end }}</b>
+    <span class="sc-handle">@{{ $p.handle }}</span>
+    <p class="sc-bio">{{ range $i, $l := $p.bio }}{{ if $i }}<br>{{ end }}{{ $l | safeHTML }}{{ end }}</p>
+    <p class="sc-meta">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>{{ $p.location }}</span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg><span class="sc-link">{{ $p.website }}</span></span>
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Joined {{ $p.joined }}</span>
+    </p>
+  </div>
+</div>
+{{- else if eq .site "linkedin" }}
+<div class="sc sc-li">
+  <div class="sc-banner"{{ with $banner }} style="background-image:url({{ . }})"{{ end }}></div>
+  <img class="sc-avatar" src="{{ .avatar }}" alt="">
+  <div class="sc-body">
+    <p class="sc-title"><b class="sc-name">{{ $p.name }}</b><svg class="sc-shield" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.3-3 7.8-7 9.5-4-1.7-7-5.2-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.4"/></svg><span class="sc-pronouns">{{ $p.pronouns }}</span></p>
+    <p class="sc-headline">{{ $p.headline }}</p>
+    <p class="sc-loc">{{ $p.location }} <span>·</span> <span class="sc-link">Contact info</span></p>
+    <p class="sc-conn">{{ $p.connections }} connections</p>
+    <ul class="sc-orgs">
+      {{- with $p.company }}<li>{{ with resources.Get .logo }}<img src="{{ (.Resize "64x64 webp").RelPermalink }}" alt="">{{ end }}<span>{{ .name }}</span></li>{{ end }}
+      {{- with $p.school }}<li><span class="sc-school" aria-hidden="true"></span><span>{{ . }}</span></li>{{ end }}
+    </ul>
+  </div>
+</div>
+{{- else if eq .site "gmail" }}
+<div class="sc sc-gm">
+  <p class="sc-brand"><svg viewBox="0 0 24 18" aria-hidden="true"><path fill="#4285f4" d="M1.6 18h3.8V8.7L0 4.6v11.8C0 17.3.7 18 1.6 18z"/><path fill="#34a853" d="M18.6 18h3.8c.9 0 1.6-.7 1.6-1.6V4.6l-5.4 4.1z"/><path fill="#fbbc04" d="M18.6 1.6v7.1L24 4.6V2.4c0-2-2.3-3.1-3.9-1.9z"/><path fill="#ea4335" d="M5.4 8.7V1.6L12 6.5l6.6-4.9v7.1L12 13.6z"/><path fill="#c5221f" d="M0 2.4v2.2l5.4 4.1V1.6L3.9.5C2.3-.7 0 .4 0 2.4z"/></svg>Gmail</p>
+  <div class="sc-row">
+    <img class="sc-avatar" src="{{ .avatar }}" alt="">
+    <div><b class="sc-name">{{ $p.name }}</b><span class="sc-handle">{{ $p.email }}</span></div>
+  </div>
+  <p class="sc-compose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg>Compose</p>
+</div>
+{{- else }}
+<div class="sc sc-gh">
+  <div class="sc-row">
+    <img class="sc-avatar" src="{{ .avatar }}" alt="">
+    <div><b class="sc-name">{{ $p.name }}</b><span class="sc-handle">{{ $p.login }}</span></div>
+  </div>
+  {{- with $p.bio }}<p class="sc-bio">{{ . }}</p>{{ end }}
+  <p class="sc-meta">
+    {{- with $p.location }}<span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s-4.5-4-4.5-7.8a4.5 4.5 0 019 0c0 3.8-4.5 7.8-4.5 7.8z"/><circle cx="8" cy="6.6" r="1.5"/></svg>{{ . }}</span>{{ end }}
+    {{- with $p.followers }}<span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="5.5" cy="5" r="2.3"/><path d="M1.5 13c0-2.4 1.8-4 4-4s4 1.6 4 4M10.5 3a2.2 2.2 0 010 4.2M11.5 9.2c1.8.4 3 1.8 3 3.8"/></svg><b>{{ . }}</b>&nbsp;followers&nbsp;<span>·</span>&nbsp;<b>{{ $p.following }}</b>&nbsp;following</span>{{ end }}
+    {{- with $p.public_repos }}<span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2.5h8.5v10H4.2A1.2 1.2 0 013 11.3zM3 11.3A1.2 1.2 0 014.2 10h7.3"/></svg><b>{{ . }}</b>&nbsp;repositories</span>{{ end }}
+  </p>
+</div>
+{{- end -}}
+</template>
+{{- /**/ -}}

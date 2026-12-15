@@ -1,0 +1,20 @@
+{{- /* fastfetch-style hover card for "arch btw", from data/system.yaml */ -}}
+{{- $d := hugo.Data.system -}}
+<template class="hc"><div class="sc sc-fetch">
+<pre class="sc-logo" aria-hidden="true">      /\
+     /  \
+    /\   \
+   /      \
+  /   ,,   \
+ /   |  |  -\
+/_-''    ''-_\</pre>
+<div class="sc-info">
+<b class="sc-user">{{ $d.user }}</b>
+<span class="sc-rule">{{ strings.Repeat (len $d.user) "-" }}</span>
+{{- range $d.info }}
+<span><b>{{ index . 0 }}</b>: {{ index . 1 }}</span>
+{{- end }}
+<span class="sc-palette">{{ range $d.palette }}<i style="background:{{ . | safeCSS }}"></i>{{ end }}</span>
+</div>
+</div></template>
+{{- /**/ -}}

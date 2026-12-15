@@ -1,0 +1,6 @@
+{{- /* Hover card for "photos": the six newest gallery shots as a grid, same order as /gallery/. */ -}}
+{{- with site.GetPage "/gallery" -}}
+<template class="hc"><div class="sc sc-photos">
+{{- range first 6 (sort (.Resources.ByType "image") "Meta.Date" "desc") }}<img src="{{ (.Fill "200x200 webp").RelPermalink }}" alt="">{{ end -}}
+</div></template>
+{{- end -}}

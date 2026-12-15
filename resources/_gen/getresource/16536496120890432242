@@ -1,0 +1,30 @@
+HTTP/2.0 200 OK
+Accept-Ranges: bytes
+Access-Control-Allow-Origin: *
+Access-Control-Expose-Headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+Cache-Control: public, max-age=60, s-maxage=60
+Content-Security-Policy: default-src 'none'
+Content-Type: application/json; charset=utf-8
+Date: Tue, 15 Dec 2026 18:31:24 GMT
+Etag: W/"03f555d304c6d678227f60530a8833718626b0ddbde4ed7a7fcc33e3cc714b79"
+Last-Modified: Sun, 06 Dec 2026 18:42:22 GMT
+Referrer-Policy: origin-when-cross-origin, strict-origin-when-cross-origin
+Server: github.com
+Strict-Transport-Security: max-age=31536000; includeSubdomains; preload
+Vary: Accept,Accept-Encoding, Accept, X-Requested-With
+X-Content-Type-Options: nosniff
+X-Etags-1: W/"03f555d304c6d678227f60530a8833718626b0ddbde4ed7a7fcc33e3cc714b79"
+X-Etags-2: W/"03f555d304c6d678227f60530a8833718626b0ddbde4ed7a7fcc33e3cc714b79"
+X-Frame-Options: deny
+X-Github-Api-Version-Selected: 2022-11-28
+X-Github-Edge-Region: centralindia
+X-Github-Media-Type: github.v3; format=json
+X-Github-Request-Id: EFB5:2FC1C8:21A59C:34EB5B:6B21877C
+X-Ratelimit-Limit: 60
+X-Ratelimit-Remaining: 53
+X-Ratelimit-Reset: 1797359612
+X-Ratelimit-Resource: core
+X-Ratelimit-Used: 7
+X-Xss-Protection: 0
+
+{"login":"funinkina","id":59092136,"node_id":"MDQ6VXNlcjU5MDkyMTM2","avatar_url":"https://avatars.githubusercontent.com/u/59092136?v=4","gravatar_id":"","url":"https://api.github.com/users/funinkina","html_url":"https://github.com/funinkina","followers_url":"https://api.github.com/users/funinkina/followers","following_url":"https://api.github.com/users/funinkina/following{/other_user}","gists_url":"https://api.github.com/users/funinkina/gists{/gist_id}","starred_url":"https://api.github.com/users/funinkina/starred{/owner}{/repo}","subscriptions_url":"https://api.github.com/users/funinkina/subscriptions","organizations_url":"https://api.github.com/users/funinkina/orgs","repos_url":"https://api.github.com/users/funinkina/repos","events_url":"https://api.github.com/users/funinkina/events{/privacy}","received_events_url":"https://api.github.com/users/funinkina/received_events","type":"User","user_view_type":"public","site_admin":false,"name":"Aryan Kushwaha","company":null,"blog":"https://funinkina.com","location":"Banglore, India","email":null,"hireable":true,"bio":"Computer Science Undergrad. Loves Open source and Linux","twitter_username":"funinkina","public_repos":65,"public_gists":1,"followers":58,"following":45,"created_at":"2019-12-20T14:47:26Z","updated_at":"2026-12-06T18:42:22Z"}

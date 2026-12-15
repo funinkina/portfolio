@@ -1,0 +1,12 @@
+# The fetch-style card on "arch btw" in the home intro.
+user: funinkina@arch
+info:
+  - [OS, Arch Linux x86_64]
+  - [Kernel, linux (rolling)]
+  - [DE, GNOME Shell (Wayland)]
+  - [Shell, fish + starship]
+  - [Terminal, Ghostty]
+  - [Editor, Zed]
+  - [Font, JetBrainsMono Nerd Font]
+# Ghostty's Adwaita Dark palette
+palette: ["#241f31", "#c01c28", "#2ec27e", "#f5c211", "#1e78e4", "#9841bb", "#0ab9dc", "#c0bfbc"]

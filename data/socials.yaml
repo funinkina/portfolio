@@ -1,0 +1,21 @@
+# Profile cards on the home page's social links. X and LinkedIn have no public
+# profile API, so these are copied from the profiles by hand: update them here.
+# (Avatars and the GitHub card are fetched live at build time.)
+x:
+  name: aryan
+  handle: funinkina
+  verified: true
+  bio:
+    - "i love deterministic machines"
+    - "SDE @ <span class=sc-link>redacto.ai</span>"
+  location: Bengaluru, India
+  website: funinkina.com
+  joined: June 2017
+linkedin:
+  name: Aryan (funinkina) Kushwaha
+  pronouns: He/Him
+  headline: SWE goes brrrrr. I love deterministic machines.
+  location: India
+  connections: 500+
+  company: { name: Redacto, logo: logos/redacto.png }
+  school: JSS ACADEMY OF TECHNICAL EDUCATION
