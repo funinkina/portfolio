@@ -46,12 +46,6 @@ extraMaterialIcons = [
     "content_copy",
     "check",
     "close",
-    # /uses category icons come from data/uses.yaml
-    "desktop_windows",
-    "terminal",
-    "code",
-    "apps",
-    "memory",
 ]
 
 [related]
@@ -80,13 +74,9 @@ name = "Projects"
 url = "/projects/"
 weight = 2
 [[menu.main]]
-name = "Uses"
-url = "/uses/"
-weight = 3
-[[menu.main]]
 name = "Gallery"
 url = "/gallery/"
-weight = 4
+weight = 3
 
 # Tailwind compiles app.css, which @imports the other CSS files; Hugo doesn't
 # see those as dependencies, so bust the CSS cache when any of them changes.

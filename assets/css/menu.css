@@ -9,15 +9,44 @@
     align-items: center;
     gap: 0.1rem;
     padding: 0.3rem;
-    background: color-mix(in srgb, var(--bg) 85%, transparent);
-    border: 1px solid var(--line);
     border-radius: 999px;
-    box-shadow: var(--float-shadow);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
     overflow: hidden;
+    /* liquid glass: a thin tint, frosted + saturated backdrop, bright rim and
+       top highlight, soft lift */
+    background: rgba(255, 255, 255, 0.5); /* enough tint to keep labels legible over dark photos */
+    -webkit-backdrop-filter: blur(10px) saturate(1.8) brightness(1.04);
+    backdrop-filter: blur(10px) saturate(1.8) brightness(1.04);
+    box-shadow:
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.4),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+        0 0 0 1px rgba(0, 0, 0, 0.06),
+        0 2px 6px rgba(0, 0, 0, 0.05),
+        0 10px 28px -8px rgba(0, 0, 0, 0.22);
     white-space: nowrap;
-    animation: pill-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+    /* its own view-transition group: stays put while the page cross-fades */
+    view-transition-name: pill-nav;
+}
+
+/* Chromium: bend the backdrop through the SVG filter in header.html */
+.svg-glass .pill-nav {
+    backdrop-filter: url(#liquid-glass) blur(3px) saturate(1.8) brightness(1.04);
+}
+
+/* specular sheen across the upper half */
+.pill-nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 55%);
+    pointer-events: none;
+}
+
+/* lift links above the sheen and the active indicator */
+.pill-nav > a,
+.pill-nav > button {
+    position: relative;
 }
 
 .pill-nav a,
@@ -25,7 +54,7 @@
     padding: 0.4rem 0.85rem;
     border-radius: 999px;
     font-size: 0.85rem;
-    color: var(--text-3);
+    color: var(--text-2);
     text-decoration: none;
     transition: color 0.15s ease, background-color 0.15s ease;
 }
@@ -38,7 +67,60 @@
 .pill-nav a[aria-current="page"] {
     color: var(--text);
     font-weight: 600;
-    background: var(--glass-2);
+}
+
+/* the active highlight is its own element, anchored to the current link, so the
+   view transition can slide it from the old page's link to the new one */
+.pill-indicator {
+    position: absolute;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.06);
+    box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.05);
+    pointer-events: none;
+    view-transition-name: pill-indicator;
+}
+
+@supports (anchor-name: --a) {
+    .pill-nav a[aria-current="page"] {
+        anchor-name: --pill-active;
+    }
+
+    .pill-indicator {
+        position-anchor: --pill-active;
+        top: anchor(top);
+        bottom: anchor(bottom);
+        left: anchor(left);
+        right: anchor(right);
+    }
+}
+
+/* no anchor positioning (older Safari/Firefox): highlight the link itself */
+@supports not (anchor-name: --a) {
+    .pill-indicator {
+        display: none;
+    }
+
+    .pill-nav a[aria-current="page"] {
+        background: rgba(0, 0, 0, 0.06);
+    }
+}
+
+.pill-nav:not(:has([aria-current])) .pill-indicator {
+    display: none;
+}
+
+::view-transition-group(pill-indicator) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.3, 1.25, 0.5, 1);
+}
+
+/* the pill itself doesn't fade between pages */
+::view-transition-old(pill-nav) {
+    display: none;
+}
+
+::view-transition-new(pill-nav) {
+    animation: none;
 }
 
 .mobile-toc-toggle {
@@ -65,13 +147,6 @@
     display: inline-flex;
 }
 
-@keyframes pill-in {
-    from {
-        opacity: 0;
-        translate: -50% 1rem;
-    }
-}
-
 @media (max-width: 480px) {
     .pill-nav a {
         padding: 0.4rem 0.6rem;
@@ -79,10 +154,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pill-nav {
-        animation: none;
-    }
-
     .pill-nav a {
         transition: none;
     }

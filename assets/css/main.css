@@ -644,6 +644,7 @@ body:has(.home) {
     justify-content: center;
     padding: 3rem 0 5rem;
     scroll-snap-align: center;
+    scroll-snap-stop: always; /* a fast flick still stops at the next section */
 }
 
 .home > section > :first-child {
@@ -656,25 +657,61 @@ body:has(.home) {
     scroll-margin-bottom: 5.5rem; /* clear the bottom pill */
 }
 
+/* scroll cue: a mouse outline whose wheel dot rolls up, like a scroll-down flick */
 .scroll-cue,
 .scroll-cue:visited {
     position: absolute;
     left: 0;
     bottom: 6rem;
-    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
     color: var(--text-3);
     text-decoration: none;
+    transition: color 0.2s ease;
 }
 
-.scroll-cue::after {
-    content: " \2193";
-    display: inline-block;
-    animation: nudge 2s ease-in-out infinite;
+.scroll-cue:hover {
+    color: var(--text);
 }
 
-@keyframes nudge {
-    50% {
-        translate: 0 3px;
+.mouse {
+    position: relative;
+    width: 15px;
+    height: 23px;
+    border: 1.5px solid currentColor;
+    border-radius: 8px;
+}
+
+.mouse::after {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 2px;
+    height: 4px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: currentColor;
+    animation: wheel 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes wheel {
+    0% {
+        opacity: 0;
+        translate: 0 9px;
+    }
+
+    25% {
+        opacity: 1;
+    }
+
+    70%,
+    100% {
+        opacity: 0;
+        translate: 0 0;
     }
 }
 
@@ -785,18 +822,20 @@ body:has(.home) {
     display: grid;
     grid-template-columns: 7rem 1fr;
     gap: 1rem;
+    align-items: baseline;
     margin: 3.5rem 0 0;
-    font-size: 0.85rem;
-    font-weight: 400;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--text);
 }
 
 .rows-head + .rows {
-    margin-top: 0.75rem;
+    margin-top: 1.25rem;
 }
 
 .rows-head + .indent {
-    margin-top: 1rem;
+    margin-top: 1.5rem;
 }
 
 /* content aligned with the right-hand column of .rows */
@@ -810,6 +849,9 @@ body:has(.home) {
 }
 
 .rows-head span {
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0;
     color: var(--text-3);
 }
 
@@ -834,6 +876,13 @@ body:has(.home) {
     background: #fff;
 }
 
+/* inline <svg> icons (socials) inside the tile */
+span.inline-logo svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
 .inline-logo {
     display: inline-block;
     width: 1.1em;
@@ -844,24 +893,24 @@ body:has(.home) {
     box-shadow: 0 0 0 1px var(--line);
 }
 
-.home-foot {
-    margin: 3rem 0 0 8rem;
-    padding-top: 1.5rem;
-    color: var(--text-2);
-    background: linear-gradient(var(--line-strong), var(--line-strong)) top left / 2.5rem 1px no-repeat;
+.home-links {
+    margin: 1.5rem 0 0;
+    font-size: 0.9rem;
+    color: var(--text-3);
 }
 
-.home-foot a,
-.home-foot a:visited {
-    font-weight: 600;
+.home-links a,
+.home-links a:visited {
+    font-weight: 500;
+    color: var(--text);
     text-decoration: none;
 }
 
-.home-foot a:hover {
+.home-links a:hover {
     text-decoration: underline;
 }
 
-.home-foot .dot {
+.home-links .dot {
     margin: 0 0.4rem;
     color: var(--text-3);
 }
@@ -871,7 +920,8 @@ body:has(.home) {
 }
 
 .home-intro > :nth-child(2) { animation-delay: 0.08s; }
-.home-intro > :nth-child(3) { animation-delay: 0.6s; }
+.home-intro > :nth-child(3) { animation-delay: 0.16s; }
+.home-intro > .scroll-cue { animation-delay: 0.6s; }
 
 @keyframes rise {
     from {
@@ -1003,7 +1053,7 @@ body:has(.home) {
 
 @media (prefers-reduced-motion: reduce) {
     .home-intro > *,
-    .scroll-cue::after,
+    .mouse::after,
     .work details[open] .work-more,
     .work-what::after {
         animation: none;
@@ -1017,7 +1067,6 @@ body:has(.home) {
         gap: 0.75rem;
     }
 
-    .home-foot,
     .indent,
     .work-more {
         margin-left: 0;

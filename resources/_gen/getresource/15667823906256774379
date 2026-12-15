@@ -5,17 +5,17 @@ Cache-Control: private, max-age=86400, stale-while-revalidate=604800
 Content-Type: text/css; charset=utf-8
 Cross-Origin-Opener-Policy: same-origin-allow-popups
 Cross-Origin-Resource-Policy: cross-origin
-Date: Tue, 15 Dec 2026 17:32:13 GMT
-Expires: Tue, 15 Dec 2026 17:32:13 GMT
-Last-Modified: Tue, 15 Dec 2026 17:32:13 GMT
+Date: Tue, 15 Dec 2026 18:02:54 GMT
+Expires: Tue, 15 Dec 2026 18:02:54 GMT
+Last-Modified: Tue, 15 Dec 2026 18:02:54 GMT
 Link: <https://fonts.gstatic.com>; rel=preconnect; crossorigin
 Server: ESF
 Strict-Transport-Security: max-age=31536000
 Timing-Allow-Origin: *
 Vary: Sec-Fetch-Dest, Sec-Fetch-Mode, Sec-Fetch-Site
 X-Content-Type-Options: nosniff
-X-Etags-1: 39cefde68a38c6711973583f8d7dbb4e
-X-Etags-2: 39cefde68a38c6711973583f8d7dbb4e
+X-Etags-1: f2eeb3fba5b3581b0866b1406db4c98b
+X-Etags-2: f2eeb3fba5b3581b0866b1406db4c98b
 X-Frame-Options: SAMEORIGIN
 X-Xss-Protection: 0
 
@@ -24,7 +24,7 @@ X-Xss-Protection: 0
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url(https://fonts.gstatic.com/l/font?kit=kJF1BvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzByHX9rA6RzaxHMPdY43zj-jCxv3fzvRNU22ZXGJpEpjC_1v-p_4MrImHCIJIZrDCvHOejdcwkzUJPvbB-992W88O_DfwqcidEB93iUky86WjJtgUsl5hG99QCxG6-gJ_lQGQIpMhK2g&skey=b8dc2088854b122f&v=v391) format('woff2');
+  src: url(https://fonts.gstatic.com/l/font?kit=kJF1BvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzByHX9rA6RzaxHMPdY43zj-jCxv3fzvRNU22ZXGJpEpjC_1v-p_4MrImHCIJIZrDCvHOejdcwkzUJPvbB-992W88O_DfwqcidEB93iUkK86WhJtiV81EoKZ0uSd80iZzm1Jg&skey=b8dc2088854b122f&v=v391) format('woff2');
 }
 
 .material-symbols-outlined {

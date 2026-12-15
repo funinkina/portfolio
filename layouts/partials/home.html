@@ -28,7 +28,20 @@
     {{- end }}
     {{- $arch := printf `<span class="nowrap"><img class="inline-logo is-svg" src="%s" alt="">arch</span>` (resources.Get "logos/arch.svg").RelPermalink }}
     <div class="home-lead">{{ replace (replace .Summary "{now}" $now) "{arch}" $arch | safeHTML }}</div>
-    <a class="scroll-cue" href="#work">scroll</a>
+    {{- $link := dict }}
+    {{- range slice
+      (dict "id" "twitter" "icon" "x" "color" "#000" "url" "https://x.com/funinkina")
+      (dict "id" "email" "icon" "email" "color" "#5c5c5c" "url" "mailto:aryankushwaha3101@gmail.com")
+      (dict "id" "linkedin" "icon" "linkedin" "color" "#0a66c2" "url" "https://www.linkedin.com/in/funinkina")
+      (dict "id" "github" "icon" "github" "color" "#181717" "url" "https://github.com/funinkina") }}
+    {{- $ext := cond (hasPrefix .url "http") ` target="_blank" rel="noopener"` "" }}
+    {{- $link = merge $link (dict .id (printf `<a class="nowrap" href="%s"%s><span class="inline-logo is-svg" style="color: %s" aria-hidden="true">%s</span>%s</a>` .url $ext .color (resources.Get (printf "icons/%s.svg" .icon)).Content .id)) }}
+    {{- end }}
+    <p class="home-links">
+      reach out on {{ $link.twitter | safeHTML }}, {{ $link.email | safeHTML }} or {{ $link.linkedin | safeHTML }}
+      <span class="dot">·</span> {{ $link.github | safeHTML }}
+    </p>
+    <a class="scroll-cue" href="#work"><span class="mouse" aria-hidden="true"></span>scroll</a>
   </section>
 
   <section id="work">
@@ -81,14 +94,5 @@
     </ol>
     {{- end }}
 
-    <p class="home-foot">
-      reach out on <a href="https://x.com/funinkina" target="_blank" rel="noopener">x</a>,
-      <a href="mailto:aryankushwaha3101@gmail.com">email</a> or
-      <a href="https://www.linkedin.com/in/funinkina" target="_blank" rel="noopener">linkedin</a>
-      <span class="dot">·</span>
-      <a href="https://github.com/funinkina" target="_blank" rel="noopener">github</a>
-      <span class="dot">·</span>
-      <a href="/resume" target="_blank" rel="noopener">resume</a>
-    </p>
   </section>
 </div>

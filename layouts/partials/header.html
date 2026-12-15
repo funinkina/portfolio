@@ -133,7 +133,19 @@
 
   <body class="{{ if $article }}is-article{{ end }}">
     {{ if not .Params.nomenu }}
+    {{- /* liquid glass: noise-driven displacement of what's behind the pill.
+       backdrop-filter: url() only renders in Chromium (navigator.userAgentData is
+       Chromium-only); other browsers keep the blur + highlights. */}}
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="liquid-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="5" result="noise"/>
+        <feGaussianBlur in="noise" stdDeviation="2" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="48" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </svg>
+    <script>if (navigator.userAgentData) document.documentElement.classList.add('svg-glass');</script>
     <nav class="pill-nav" aria-label="Site">
+      <span class="pill-indicator" aria-hidden="true"></span>
       <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>home</a>
       {{- range .Site.Menus.main }}
       {{- $active := or (eq (strings.TrimSuffix "/" .URL) (printf "/%s" $.Section)) (eq .URL $.RelPermalink) }}

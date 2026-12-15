@@ -10,7 +10,6 @@
 @import "./assets/css/tables.css" layer(base);
 @import "./assets/css/misc.css" layer(base);
 @import "./assets/css/post_meta.css" layer(base);
-@import "./assets/css/uses.css" layer(base);
 @import "./assets/css/gallery.css" layer(base);
 
 @source "./layouts";
