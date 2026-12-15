@@ -134,9 +134,9 @@
       {{- $year := "" }}
       {{- range .RegularPages.ByDate.Reverse }}
       {{- $y := .Date.Format "2006" }}
-      <li data-card>{{ partial "hovercard.html" (dict "image" (partial "cover.html" .) "title" .Title "sub" (printf "%s · %d min read" (lower (.Date.Format "Jan 2, 2006")) .ReadingTime) "text" (.Params.subtitle | default .Description)) }}
+      <li>
         <time class="when ym" datetime="{{ .Date.Format "2006-01-02" }}"><span class="yr">{{ if ne $y $year }}{{ $y }}{{ end }}</span>{{ lower (.Date.Format "Jan") }}</time>{{ $year = $y }}
-        <a class="post vt-title" style="--vt: post-{{ substr (md5 .RelPermalink) 0 10 }}" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        <span><a class="post vt-title" style="--vt: post-{{ substr (md5 .RelPermalink) 0 10 }}" href="{{ .RelPermalink }}" data-card>{{ partial "hovercard.html" (dict "image" (partial "cover.html" .) "title" .Title "sub" (printf "%s · %d min read" (lower (.Date.Format "Jan 2, 2006")) .ReadingTime) "text" (.Params.subtitle | default .Description)) }}{{ .Title }}</a></span></li>
       {{- end }}
     </ol>
     {{- end }}
