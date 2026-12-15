@@ -15,6 +15,7 @@ also:
   - start: "2023-04"
     text: "mentored and ran workshops"
     name: "AIML Club"
+    logo: "logos/gdg.svg"
     role: Google Developer Groups OnCampus
     dateRange: April 2023 - Present
     responsibilities:

@@ -49,16 +49,17 @@
     <ol class="rows work">
       {{- range $rows }}
       <li>
-        <details>
+        <details name="work">
           <summary>
             <span class="when{{ if .now }} is-now{{ end }}">{{ if .now }}now{{ else }}{{ substr .start 0 4 }}{{ end }}</span>
-            {{- with and .logo (resources.Get .logo) }}<img class="logo" src="{{ (.Resize "64x64 webp").RelPermalink }}" alt="" width="20" height="20" loading="lazy">
+            {{- with and .logo (resources.Get .logo) }}
+            {{- $svg := eq .MediaType.SubType "svg" }}<img class="logo{{ if $svg }} is-svg{{ end }}" src="{{ if $svg }}{{ .RelPermalink }}{{ else }}{{ (.Resize "64x64 webp").RelPermalink }}{{ end }}" alt="" width="20" height="20" loading="lazy">
             {{- else }}<span class="logo" aria-hidden="true">{{ upper (substr .name 0 1) }}</span>{{ end }}
-            <span class="work-what"><b>{{ .name }}</b> <span class="blurb">{{ .text }}</span></span>
+            <span class="work-what">{{ with .url }}<a href="{{ . }}" target="_blank" rel="noopener">{{ end }}<b>{{ .name }}</b>{{ if .url }}</a>{{ end }} <span class="blurb">{{ .text }}</span></span>
           </summary>
           <div class="work-more">
             {{- $meta := slice }}{{ range slice .role .location .dateRange }}{{ with . }}{{ $meta = $meta | append . }}{{ end }}{{ end }}
-            <p class="work-meta">{{ delimit $meta " · " }}{{ with .url }} · <a href="{{ . }}" target="_blank" rel="noopener">site</a>{{ end }}</p>
+            <p class="work-meta">{{ delimit $meta " · " }}</p>
             {{- with .responsibilities }}<ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
             {{- with .tech }}<p class="work-tech">{{ delimit . " · " }}</p>{{ end }}
           </div>
