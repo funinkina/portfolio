@@ -1,4 +1,5 @@
-{{- /* Hover-card cover for a page: its front-matter `image`, cropped small, or "". */ -}}
-{{- $src := "" -}}
-{{- with and . .Params.image }}{{ with partial "image-resource.html" . }}{{ $src = (.Fill "640x320 webp").RelPermalink }}{{ end }}{{ end -}}
-{{- return $src -}}
+{{- /* Hover-card cover for a page: its front-matter `image`, cropped small, with
+  the image's dominant colour as a loading placeholder; or "". */ -}}
+{{- $cover := "" -}}
+{{- with and . .Params.image }}{{ with partial "image-resource.html" . }}{{ $cover = dict "src" (.Fill "640x320 webp").RelPermalink "color" (index .Colors 0) }}{{ end }}{{ end -}}
+{{- return $cover -}}

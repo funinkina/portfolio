@@ -1,4 +1,4 @@
 {{- /* Hover-card body for any [data-card] element; assets/js/hovercard.js shows it
-  next to the cursor. Args: image (cover src), icon (HTML), title, sub, text, meta. */ -}}
-<template class="hc">{{ with .image }}<img class="hc-cover" src="{{ . }}" alt="">{{ end }}<div class="hc-head">{{ with .icon }}{{ . | safeHTML }}{{ end }}<div><b>{{ .title }}</b>{{ with .sub }}<span>{{ . }}</span>{{ end }}</div></div>{{ with .text }}<p class="hc-text">{{ . }}</p>{{ end }}{{ with .meta }}<p class="hc-meta">{{ . }}</p>{{ end }}</template>
+  next to the cursor. Args: image (cover.html's src/color), icon (HTML), title, sub, text, meta. */ -}}
+<template class="hc">{{ with .image }}<img class="hc-cover" src="{{ .src }}" alt="" style="background: {{ .color }}">{{ end }}<div class="hc-head">{{ with .icon }}{{ . | safeHTML }}{{ end }}<div><b>{{ .title }}</b>{{ with .sub }}<span>{{ . }}</span>{{ end }}</div></div>{{ with .text }}<p class="hc-text">{{ . }}</p>{{ end }}{{ with .meta }}<p class="hc-meta">{{ . }}</p>{{ end }}</template>
 {{- /**/ -}}

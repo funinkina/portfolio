@@ -1,6 +1,7 @@
-{{- /* Hover card for "photos": the six newest gallery shots as a grid, same order as /gallery/. */ -}}
+{{- /* Hover card for "photos": the six newest gallery shots as a grid, same order as
+  /gallery/. With a mouse, moving across the word flips through them (hovercard.js). */ -}}
 {{- with site.GetPage "/gallery" -}}
 <template class="hc"><div class="sc sc-photos">
-{{- range first 6 (sort (.Resources.ByType "image") "Meta.Date" "desc") }}<img src="{{ (.Fill "200x200 webp").RelPermalink }}" alt="">{{ end -}}
+{{- range first 6 (sort (.Resources.ByType "image") "Meta.Date" "desc") }}<img src="{{ (.Fill "360x360 webp").RelPermalink }}" alt="" style="background: {{ index .Colors 0 }}">{{ end -}}
 </div></template>
 {{- end -}}

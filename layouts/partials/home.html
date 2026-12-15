@@ -31,8 +31,8 @@
   </nav>
   <section class="home-intro" id="intro">
     <header class="home-head">
-      <h1 data-card><template class="hc"><div class="sc sc-photo"><img src="{{ ((resources.Get .Site.Params.avatar).Fill "480x480 webp").RelPermalink }}" alt=""></div></template>{{ .Site.Params.author }}</h1>
-      <p>{{ lower (index (split .Site.Params.location ",") 0) }}<time class="local-time" data-tz="{{ .Site.Params.timezone | default "Asia/Kolkata" }}" hidden></time></p>
+      <h1 data-card tabindex="0"><template class="hc"><div class="sc sc-photo"><img src="{{ ((resources.Get .Site.Params.avatar).Fill "480x480 webp").RelPermalink }}" alt=""></div></template>{{ .Site.Params.author }}</h1>
+      <p>{{ lower (index (split .Site.Params.location ",") 0) }}<span class="local-time" data-card tabindex="0" hidden><template class="hc"></template><time data-tz="{{ .Site.Params.timezone | default "Asia/Kolkata" }}"></time></span></p>
     </header>
     {{- /* {now} in the intro becomes the current company, from experiences.yaml */}}
     {{- $now := "" }}
@@ -40,8 +40,8 @@
     {{- $icon := "" }}{{ with and .logo (resources.Get .logo) }}{{ $icon = printf `<img class="inline-logo" src="%s" alt="" width="18" height="18">` (.Resize "64x64 webp").RelPermalink }}{{ end }}
     {{- $now = printf `<a href="%s" target="_blank" rel="noopener" data-card>%s%s%s</a>` .url $icon .name (index $cards .name) }}
     {{- end }}
-    {{- $arch := printf `<span class="nowrap" data-card>%s<img class="inline-logo is-svg" src="%s" alt="">arch</span>` (partial "fetch-card.html" .) (resources.Get "logos/arch.svg").RelPermalink }}
-    <div class="home-lead">{{ replace (replace (replace .Summary "{now}" $now) "{arch}" $arch) "{photos}" (printf `<a class="nowrap" href="%s" data-card>%s<img class="inline-logo is-svg" src="%s" alt="">photos</a>` ("/gallery/" | relURL) (partial "photos-card.html" .) (resources.Get "logos/photos.svg").RelPermalink) | safeHTML }}</div>
+    {{- $arch := printf `<span class="nowrap" data-card tabindex="0">%s<img class="inline-logo is-svg" src="%s" alt="">arch</span>` (partial "fetch-card.html" .) (resources.Get "logos/arch.svg").RelPermalink }}
+    <div class="home-lead">{{ replace (replace (replace .Summary "{now}" $now) "{arch}" $arch) "{photos}" (printf `<a class="nowrap" href="%s" data-card data-scrub>%s<img class="inline-logo is-svg" src="%s" alt="">photos</a>` ("/gallery/" | relURL) (partial "photos-card.html" .) (resources.Get "logos/photos.svg").RelPermalink) | safeHTML }}</div>
     {{- /* Social links with profile hover cards styled after each site
       (partials/social-card.html), built at build time: GitHub from its public API,
       the X avatar from the profile's Open Graph tags (LinkedIn uses the same photo),
@@ -131,9 +131,11 @@
     {{- with site.GetPage "section" "blog" }}
     <h2 class="rows-head">writing</h2>
     <ol class="rows">
+      {{- $year := "" }}
       {{- range .RegularPages.ByDate.Reverse }}
+      {{- $y := .Date.Format "2006" }}
       <li data-card>{{ partial "hovercard.html" (dict "image" (partial "cover.html" .) "title" .Title "sub" (printf "%s · %d min read" (lower (.Date.Format "Jan 2, 2006")) .ReadingTime) "text" (.Params.subtitle | default .Description)) }}
-        <time class="when" datetime="{{ .Date.Format "2006-01-02" }}">{{ lower (.Date.Format "Jan 2006") }}</time>
+        <time class="when ym" datetime="{{ .Date.Format "2006-01-02" }}"><span class="yr">{{ if ne $y $year }}{{ $y }}{{ end }}</span>{{ lower (.Date.Format "Jan") }}</time>{{ $year = $y }}
         <a class="post vt-title" style="--vt: post-{{ substr (md5 .RelPermalink) 0 10 }}" href="{{ .RelPermalink }}">{{ .Title }}</a></li>
       {{- end }}
     </ol>

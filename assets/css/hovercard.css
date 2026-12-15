@@ -30,6 +30,23 @@
     scale: 1;
 }
 
+/* swapping cards cross-fades the content instead of snapping */
+.hovercard.is-on > * {
+    animation: hc-in 0.15s ease;
+}
+
+@keyframes hc-in {
+    from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hovercard,
+    .hovercard.is-on > * {
+        transition: none;
+        animation: none;
+    }
+}
+
 /* cover image bleeds to the card's edges */
 .hovercard .hc-cover {
     display: block;
@@ -93,6 +110,7 @@
 
 /* touch: tapped work row's full details, spanning the screen width */
 .hovercard.is-popup {
+    width: fit-content;
     right: 12px;
     left: 12px;
     max-width: 28rem;
@@ -563,4 +581,66 @@
 .sc-gm .sc-compose svg {
     width: 20px;
     height: 20px;
+}
+
+/* photos card while scrubbing: one big shot, a segment bar shows which */
+.sc-photos.is-scrub {
+    display: block;
+    position: relative;
+}
+
+.sc-photos.is-scrub img {
+    display: none;
+}
+
+.sc-photos.is-scrub img.is-cur {
+    display: block;
+    border-radius: 9px;
+}
+
+.sc-photos.is-scrub::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 10px;
+    height: 3px;
+    border-radius: 2px;
+    background:
+        linear-gradient(#fff, #fff) calc(var(--i) / 5 * 100%) 0 / calc(100% / 6) 100% no-repeat,
+        rgba(255, 255, 255, 0.35);
+}
+
+/* clock card: the sun (or moon) on a day arc */
+.hc-clock svg {
+    display: block;
+    width: 120px;
+    margin: 0 0 0.5rem;
+    overflow: visible;
+}
+
+.hc-clock .arc {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 4;
+}
+
+.hc-clock line {
+    stroke: var(--text-3);
+    stroke-width: 1.5;
+}
+
+.hc-clock circle {
+    fill: #f5b301;
+    stroke: #fff;
+    stroke-width: 2;
+}
+
+.hc-clock.is-night circle {
+    fill: #c9cdd6;
+}
+
+.hc-clock .hc-meta {
+    margin-top: 0.35rem;
 }

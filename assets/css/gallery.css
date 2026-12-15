@@ -359,3 +359,17 @@ html[data-lb="close"]::view-transition-old(lb-side) {
     transition: none;
   }
 }
+
+.on-touch {
+  display: none;
+}
+
+@media (hover: none) {
+  .on-hover {
+    display: none;
+  }
+
+  .on-touch {
+    display: inline;
+  }
+}

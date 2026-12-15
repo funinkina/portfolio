@@ -1,78 +1,119 @@
 // Hover cards: [data-card] elements carry a <template class="hc">; one shared
 // box shows it beside the cursor while the pointer stays over the element.
-// Touch-only devices: work rows don't expand; a tap opens the card with the
-// row's full details as a popup instead.
+// Keyboard focus pins the card under the element. Touch-only devices: tapping a
+// card outside a link opens it as a popup (work rows add their full details and
+// don't expand); links still navigate.
 (function () {
-  var hover = matchMedia("(hover: hover) and (pointer: fine)").matches;
   var touch = matchMedia("(hover: none)").matches;
-  if (!hover && !touch) return;
   var box = document.createElement("div");
-  box.className = "hovercard";
+  box.className = "hovercard" + (touch ? " is-popup" : "");
+  box.id = "hovercard";
+  if (!touch) box.setAttribute("aria-hidden", "true"); // read through aria-describedby; touch popups stay readable
   document.body.append(box);
-  var cur = null, x = 0, y = 0, raf = 0, GAP = 16, EDGE = 8;
+  var cur = null, want = null, pinned = null, described = null;
+  var x = 0, y = 0, raf = 0, timer = 0, GAP = 16, EDGE = 8;
+  var px = null, py = null; // where the box is drawn: it eases toward the cursor
+  var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function fill(el) {
     box.replaceChildren(el.querySelector(":scope > template.hc").content.cloneNode(true));
+    var more = touch && el.matches(".work summary") && el.parentElement.querySelector(".work-more ul");
+    if (more) box.append(more.cloneNode(true));
   }
-
-  if (touch) {
-    box.classList.add("is-popup");
-    var close = function () { cur = null; box.classList.remove("is-on"); };
-    document.addEventListener("click", function (e) {
-      var row = e.target.closest(".work summary");
-      if (box.contains(e.target)) return;
-      if (!row || e.target.closest("a")) return close(); // company links still navigate
-      e.preventDefault(); // no expand/collapse
-      if (row === cur) return close();
-      cur = row;
-      fill(row);
-      var more = row.parentElement.querySelector(".work-more ul");
-      if (more) box.append(more.cloneNode(true));
-      box.scrollTop = 0;
-      box.classList.add("is-on");
-      var r = row.getBoundingClientRect(), h = box.offsetHeight;
-      var t = r.bottom + EDGE;
-      if (t + h > innerHeight - EDGE) t = Math.max(EDGE, r.top - EDGE - h); // above the row
-      if (t + h > innerHeight - EDGE) t = EDGE; // taller than both: pin to top, it scrolls
-      box.style.translate = "0 " + t + "px";
-    });
-    addEventListener("scroll", function (e) { if (!box.contains(e.target)) close(); }, { passive: true, capture: true });
-    addEventListener("pagehide", close);
-    return;
-  }
-
-  box.setAttribute("aria-hidden", "true");
 
   function place() {
     raf = 0;
-    var w = box.offsetWidth, h = box.offsetHeight;
-    var l = x + GAP, t = y + GAP;
-    if (l + w > innerWidth - EDGE) l = x - GAP - w; // flip left near the right edge
-    if (t + h > innerHeight - EDGE) t = y - GAP - h; // flip up near the bottom
-    box.style.translate = Math.max(EDGE, l) + "px " + Math.max(EDGE, t) + "px";
+    if (!cur) return;
+    var w = box.offsetWidth, h = box.offsetHeight, l, t;
+    if (pinned) { // below the element, else above it, else pinned to the top (it scrolls)
+      var r = pinned.getBoundingClientRect();
+      l = touch ? 0 : Math.min(r.left, innerWidth - EDGE - w);
+      t = r.bottom + EDGE;
+      if (t + h > innerHeight - EDGE) t = Math.max(EDGE, r.top - EDGE - h);
+      if (t + h > innerHeight - EDGE) t = EDGE;
+    } else {
+      l = x + GAP; t = y + GAP;
+      if (l + w > innerWidth - EDGE) l = x - GAP - w; // flip left near the right edge
+      if (t + h > innerHeight - EDGE) t = y - GAP - h; // flip up near the bottom
+      l = Math.max(EDGE, l); t = Math.max(EDGE, t);
+      if (px === null || calm) { px = l; py = t; }
+      else { px += (l - px) * 0.35; py += (t - py) * 0.35; }
+      if (Math.abs(l - px) + Math.abs(t - py) > 0.5) raf = requestAnimationFrame(place);
+      box.style.translate = px + "px " + py + "px";
+      return scrub();
+    }
+    px = null;
+    box.style.translate = (touch ? 0 : Math.max(EDGE, l)) + "px " + Math.max(EDGE, t) + "px";
   }
 
-  function show(el) {
-    if (el === cur) return;
+  // [data-scrub]: the cursor's position across the element picks one photo of the card's grid
+  function scrub() {
+    var grid = cur.hasAttribute("data-scrub") && box.querySelector(".sc-photos");
+    if (!grid) return;
+    var r = cur.getBoundingClientRect(), imgs = grid.children;
+    var i = Math.min(imgs.length - 1, Math.max(0, Math.floor((x - r.left) / r.width * imgs.length)));
+    grid.classList.add("is-scrub");
+    for (var k = 0; k < imgs.length; k++) imgs[k].classList.toggle("is-cur", k === i);
+    grid.style.setProperty("--i", i);
+  }
+
+  function show(el, anchor, target) {
+    clearTimeout(timer);
+    want = el;
+    if (described) described.removeAttribute("aria-describedby");
+    described = null;
+    pinned = anchor || null;
+    if (target) (described = target).setAttribute("aria-describedby", "hovercard");
+    if (el === cur && el) return place();
     cur = el;
-    if (!el) return box.classList.remove("is-on");
+    if (!el) return px = null, box.classList.remove("is-on");
     fill(el);
+    box.scrollTop = 0;
     place(); // position before fading in, so it never flashes at the old spot
     box.classList.add("is-on");
   }
+  function hide() { show(null); }
 
+  // keyboard: Tab onto a card (or a link inside one) pins it under that element
+  document.addEventListener("focusin", function (e) {
+    var el = e.target.closest("[data-card]");
+    if (el && e.target.matches(":focus-visible") && !el.closest("details[open]")) show(el, e.target, e.target);
+    else if (pinned) hide();
+  });
+  document.addEventListener("focusout", function () { if (pinned && !touch) hide(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+  addEventListener("pagehide", hide);
+
+  if (touch) {
+    document.addEventListener("click", function (e) {
+      if (box.contains(e.target)) return;
+      var el = e.target.closest("[data-card]");
+      if (!el || e.target.closest("a")) return hide(); // links still navigate
+      if (el.matches(".work summary")) e.preventDefault(); // no expand/collapse
+      if (el === cur) return hide();
+      show(el, el);
+    });
+    addEventListener("scroll", function (e) { if (!box.contains(e.target)) hide(); }, { passive: true, capture: true });
+    return;
+  }
+
+  // mouse: a short intent delay before the first card, then swap instantly while one is open
   document.addEventListener("pointermove", function (e) {
     x = e.clientX; y = e.clientY;
     var el = e.target.closest && e.target.closest("[data-card]");
-    // an expanded work row already shows its details
-    show(el && !el.closest("details[open]") ? el : null);
-    if (cur && !raf) raf = requestAnimationFrame(place);
+    if (el && el.closest("details[open]")) el = null; // an expanded work row already shows its details
+    if (pinned && !el) return; // keep a keyboard-pinned card while the mouse wanders
+    if (el !== want) {
+      want = el;
+      clearTimeout(timer);
+      if (!el || cur) show(el);
+      else timer = setTimeout(function () { show(want); }, 80);
+    }
+    if (cur && !pinned && !raf) raf = requestAnimationFrame(place);
   }, { passive: true });
 
-  function hide() { show(null); }
   document.documentElement.addEventListener("mouseleave", hide); // pointer left the window
   document.addEventListener("pointerdown", hide); // keep it out of view-transition snapshots
-  addEventListener("pagehide", hide);
-  addEventListener("scroll", hide, { passive: true });
+  addEventListener("scroll", function () { pinned ? place() : hide(); }, { passive: true }); // a keyboard pin follows its element
   document.addEventListener("toggle", hide, true);
 })();

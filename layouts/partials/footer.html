@@ -5,6 +5,7 @@
       {{- with partial "git_commit.html" . }} <span title="Latest commit">{{ . }}</span>{{ end -}}
     </a>
     <span class="footer-shortcuts"><kbd>/</kbd> shortcuts</span>
+    <span class="footer-shortcuts"><kbd>⌘K</kbd> search</span>
     <a href="/privacy/">privacy</a>
     <a href="/terms/">terms</a>
     <details class="colophon">
@@ -59,12 +60,28 @@
       <div class="flex items-center gap-3"><dt class="shrink-0 flex justify-center"><kbd>h</kbd></dt><dd class="m-0 text-text-dim text-sm">Home</dd></div>
       <div class="flex items-center gap-3"><dt class="shrink-0 flex justify-center"><kbd>b</kbd></dt><dd class="m-0 text-text-dim text-sm">Blog</dd></div>
       <div class="flex items-center gap-3"><dt class="shrink-0 flex justify-center"><kbd>p</kbd></dt><dd class="m-0 text-text-dim text-sm">Projects</dd></div>
-      <div class="flex items-center gap-3"><dt class="shrink-0 flex justify-center"><kbd>i</kbd></dt><dd class="m-0 text-text-dim text-sm">Focus search</dd></div>
+      <div class="flex items-center gap-3"><dt class="shrink-0 flex justify-center"><kbd>⌘K</kbd></dt><dd class="m-0 text-text-dim text-sm">Search posts and projects</dd></div>
       <div class="flex items-center gap-3"><dt class="shrink-0 flex justify-center"><kbd>`</kbd></dt><dd class="m-0 text-text-dim text-sm">Toggle terminal</dd></div>
       <div class="flex items-center gap-3"><dt class="shrink-0 flex justify-center"><kbd>/</kbd></dt><dd class="m-0 text-text-dim text-sm">Show this panel</dd></div>
     </dl>
   </div>
 </div>
 
+{{- /* ⌘K palette (assets/js/palette.js): every post, project and home section,
+  filtered as you type. Built here, so it needs no search index. */}}
+<dialog id="palette" class="palette" aria-label="Search the site">
+  <input type="search" placeholder="jump to a post, project or section" autocomplete="off" spellcheck="false"
+    role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+  <ul id="palette-list" role="listbox">
+    {{- range slice (slice "home" "/") (slice "work" "/#work") (slice "projects" "/#projects") (slice "writing" "/#writing") (slice "gallery" "/gallery/") }}
+    <li role="option" id="pal-{{ index . 0 }}"><a href="{{ index . 1 | relURL }}" data-k="{{ index . 0 }}"><span>{{ index . 0 }}</span><small>section</small></a></li>
+    {{- end }}
+    {{- range (where site.RegularPages "Section" "in" (slice "blog" "projects")).ByDate.Reverse }}
+    <li role="option" id="pal-{{ .File.UniqueID }}"><a href="{{ .RelPermalink }}" data-k="{{ lower (printf "%s %s %s" .Title (delimit (.Params.tags | default slice) " ") .Section) }}"><span>{{ .Title }}</span><small>{{ cond (eq .Section "blog") "post" "project" }} · {{ .Date.Format "2006" }}</small></a></li>
+    {{- end }}
+  </ul>
+  <p class="palette-empty" hidden>nothing matches</p>
+  <p class="palette-hint"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></p>
+</dialog>
 </body>
 </html>

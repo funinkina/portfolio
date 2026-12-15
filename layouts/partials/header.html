@@ -133,27 +133,17 @@
 
   <body class="{{ if $article }}is-article{{ end }}">
     {{ if not (or .IsHome .Params.nomenu) }}
-    {{- /* liquid glass: noise-driven displacement of what's behind the pill.
-       backdrop-filter: url() only renders in Chromium (navigator.userAgentData is
-       Chromium-only); other browsers keep the blur + highlights. */}}
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-      <filter id="liquid-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="5" result="noise"/>
-        <feGaussianBlur in="noise" stdDeviation="2" result="map"/>
-        <feDisplacementMap in="SourceGraphic" in2="map" scale="48" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </svg>
-    <script>if (navigator.userAgentData) document.documentElement.classList.add('svg-glass');</script>
-    <nav class="pill-nav" aria-label="Site">
-      <a href="{{ "/" | relURL }}">home</a>
-      {{- if and .IsPage .Params.toc }}
-      <button class="mobile-toc-toggle" type="button" aria-label="Open table of contents"
-        aria-controls="tableOfContentContainer" aria-expanded="false">
-        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
-      </button>
-      {{- end }}
-      {{ if $article }}<div id="reading-progress" aria-hidden="true"></div>{{ end }}
-    </nav>
+    {{- /* sub pages: a back link to this page's section on home; a hairline reading bar;
+      a round contents button on phones */}}
+    {{- $back := index (dict "blog" "/#writing" "projects" "/#projects") .Section | default "/" }}
+    <a class="back-link" href="{{ $back | relURL }}"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>back</a>
+    {{- if and .IsPage .Params.toc }}
+    <button class="mobile-toc-toggle" type="button" aria-label="Open table of contents"
+      aria-controls="tableOfContentContainer" aria-expanded="false">
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+    {{- end }}
+    {{ if $article }}<div id="reading-progress" aria-hidden="true"></div>{{ end }}
     {{ if $article }}
     <script>
     (function () {

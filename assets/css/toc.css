@@ -182,3 +182,112 @@
     overflow: hidden;
   }
 }
+/* Desktop: the contents become ticks on the left edge, mirroring the home page's
+   section index. Each tick is a heading (h3s shorter), the current one longer and
+   dark; hovering the strip slides out a panel with every title. (--tick isn't
+   @property-registered: the CSS pipeline drops it inside a layer.) */
+@media screen and (min-width: 1150px) {
+  #tableOfContentContainer {
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    width: auto;
+    max-width: none;
+    margin: 0;
+  }
+
+  #tableOfContentContainer .toc-heading {
+    display: none;
+  }
+
+  #TableOfContents {
+    width: 2.25rem;
+    max-height: calc(100vh - 4rem);
+    margin: 0;
+    padding: 0.5rem 0;
+    overflow: hidden;
+    border-radius: 0 12px 12px 0;
+    opacity: 1;
+    transition: width 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  #TableOfContents:hover,
+  #TableOfContents:focus-within {
+    width: min(18rem, 24vw);
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 0 0 1px var(--line), var(--card-shadow);
+  }
+
+  #TableOfContents ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  #TableOfContents li {
+    max-width: none;
+    margin: 0;
+    font-size: 0.75rem;
+  }
+
+  #TableOfContents li a,
+  #TableOfContents li a:visited {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 11px;
+    padding: 0 1rem 0 0;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: transparent;
+    text-decoration: none;
+    --tick: 0.75rem;
+    transition: min-height 0.25s ease, color 0.2s ease;
+  }
+
+  #TableOfContents ul ul a {
+    --tick: 0.45rem;
+  }
+
+  /* fixed-width tick slot, so titles line up whatever the tick's length */
+  #TableOfContents li a::before {
+    content: "";
+    flex: none;
+    width: 1.4rem;
+    height: 2px;
+    background: linear-gradient(to right, var(--text-3) var(--tick), transparent 0);
+    opacity: 0.55;
+    transition: opacity 0.2s ease;
+  }
+
+  #TableOfContents a.active-toc {
+    --tick: 1.4rem;
+  }
+
+  #TableOfContents a.active-toc::before {
+    background: linear-gradient(to right, var(--text) var(--tick), transparent 0);
+    opacity: 1;
+  }
+
+  #TableOfContents:is(:hover, :focus-within) li a {
+    min-height: 24px; /* WCAG target size once the titles are out */
+    color: var(--text-3);
+  }
+
+  #TableOfContents:is(:hover, :focus-within) li a:hover,
+  #TableOfContents:is(:hover, :focus-within) a.active-toc {
+    color: var(--text);
+  }
+
+  #TableOfContents:is(:hover, :focus-within) ul ul a {
+    padding-left: 0.6rem; /* h3 titles sit under their h2 */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #TableOfContents,
+  #TableOfContents li a,
+  #TableOfContents li a::before {
+    transition: none;
+  }
+}

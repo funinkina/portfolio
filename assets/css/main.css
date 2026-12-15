@@ -112,8 +112,8 @@ body {
 }
 
 body {
-    padding-top: 4rem;
-    padding-bottom: 7rem;
+    padding-top: 2rem;
+    padding-bottom: 4rem;
 }
 
 body.is-article {
@@ -240,7 +240,6 @@ kbd {
 :focus-visible {
     outline: 2px solid var(--text);
     outline-offset: 2px;
-    border-radius: 4px;
 }
 
 .material-symbols-outlined {
@@ -657,16 +656,10 @@ body:has(.home) {
     top: 50%;
     right: 0;
     z-index: 900;
-    display: none;
+    display: flex;
     flex-direction: column;
     align-items: flex-end;
     translate: 0 -50%;
-}
-
-@media (min-width: 1000px) {
-    .section-index {
-        display: flex;
-    }
 }
 
 .section-index a,
@@ -675,7 +668,8 @@ body:has(.home) {
     flex-direction: row-reverse;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.2rem 0 0.2rem 0.5rem; /* left padding widens the hover target */
+    min-height: 24px; /* WCAG target size */
+    padding: 0 0 0 0.5rem; /* left padding widens the hover target */
     font-size: 0.78rem;
     line-height: 1;
     color: var(--text-3);
@@ -686,9 +680,9 @@ body:has(.home) {
 .section-index a::before {
     content: "";
     width: 0.75rem;
-    height: 1.5px;
+    height: 2px;
     border-radius: 1px 0 0 1px;
-    background: var(--line-strong);
+    background: var(--text-3); /* 3:1 against white */
     transition: width 0.25s ease, background-color 0.25s ease;
 }
 
@@ -705,7 +699,28 @@ body:has(.home) {
 
 .section-index a:hover,
 .section-index a:focus-visible {
-    padding-block: 0.45rem;
+    padding-block: 0.3rem;
+}
+
+/* phones and tablets: a quiet position indicator, no labels */
+@media (max-width: 999px), (hover: none) {
+    .section-index {
+        pointer-events: none;
+    }
+
+    .section-index span {
+        display: none;
+    }
+
+    .section-index a::before {
+        width: 0.5rem;
+        opacity: 0.6;
+    }
+
+    .section-index a[aria-current]::before {
+        width: 0.9rem;
+        opacity: 1;
+    }
 }
 
 .section-index:has(a:hover, a:focus-visible) a::before {
@@ -819,6 +834,11 @@ body:has(.home) {
     }
 }
 
+.home > section.is-tall {
+    scroll-snap-align: start;
+    animation: none;
+}
+
 @keyframes focus {
     0% {
         opacity: 0;
@@ -899,8 +919,15 @@ body:has(.home) {
     text-decoration: underline;
 }
 
-.inline-list a {
+.rows .inline-list a,
+.rows .inline-list a:visited {
     white-space: nowrap;
+    font-weight: 400;
+    color: var(--text-2);
+}
+
+.rows .inline-list a:hover {
+    color: var(--text);
 }
 
 .inline-list .dot {
@@ -956,12 +983,15 @@ body:has(.home) {
     font-weight: 500;
     color: var(--text);
     white-space: nowrap;
-    text-decoration: none;
+    /* dotted at rest: says "there's more here"; solid on hover */
+    text-decoration: underline dotted var(--text-3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
 }
 
 .home-lead a:hover,
 .home-lead [data-card]:hover {
-    text-decoration: underline;
+    text-decoration: underline solid currentColor;
 }
 
 .nowrap {
@@ -1283,4 +1313,31 @@ span.inline-logo svg {
     body::before {
         display: none;
     }
+}
+/* rows: hovering one dims its siblings */
+@media (hover: hover) {
+    .rows > li {
+        transition: opacity 0.2s ease;
+    }
+
+    .rows:has(> li:hover) > li:not(:hover) {
+        opacity: 0.45;
+    }
+}
+
+/* writing dates: the year once per group, then just the month */
+.rows .when.ym {
+    display: grid;
+    grid-template-columns: 2.6rem auto;
+}
+
+.rows .when .yr {
+    color: var(--text);
+}
+
+/* the clock has a card; dotted like the other card-bearing words */
+.home-head .local-time > time {
+    text-decoration: underline dotted var(--text-3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
 }

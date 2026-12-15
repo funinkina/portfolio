@@ -3,19 +3,19 @@
   function setupMobileTableOfContents() {
     const toc = document.getElementById("tableOfContentContainer");
     const tocToggle = document.querySelector(".mobile-toc-toggle");
-    const navBar = document.querySelector(".pill-nav");
+
     const mobileViewport = window.matchMedia("(max-width: 1149px)");
 
-    if (!toc || !tocToggle || !navBar) {
+    if (!toc || !tocToggle) {
       return;
     }
 
     const icon = tocToggle.querySelector(".material-symbols-outlined");
-    // drawer opens upward, just above the bottom pill
+    // drawer opens upward, just above the round toggle
     function setDrawerBottom() {
       document.documentElement.style.setProperty(
         "--mobile-toc-bottom",
-        `${Math.ceil(window.innerHeight - navBar.getBoundingClientRect().top + 8)}px`,
+        `${Math.ceil(window.innerHeight - tocToggle.getBoundingClientRect().top + 8)}px`,
       );
     }
 

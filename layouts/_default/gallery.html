@@ -4,7 +4,7 @@
 <div class="page-head">
     <h1>Gallery</h1>
     <p>Photos I've taken, each with where it was shot and the exposure
-        data straight from the file's EXIF. Hover for details, click to view.</p>
+        data straight from the file's EXIF. <span class="on-hover">Hover for details, click to view.</span><span class="on-touch">Tap a photo to view it.</span></p>
 </div>
 
 <ul class="tiles">
@@ -36,6 +36,7 @@
             srcset="{{ $sm.RelPermalink }} {{ $sm.Width }}w, {{ $md.RelPermalink }} {{ $md.Width }}w"
             sizes="(max-width: 640px) 50vw, 340px"
             width="{{ $md.Width }}" height="{{ $md.Height }}"
+            style="background: {{ index .Colors 0 }}"
             alt="{{ $p.alt }}" loading="{{ cond (lt $i 6) "eager" "lazy" }}" decoding="async">
         <span class="tile-cap" aria-hidden="true">
             <b{{ if and (not $p.place) $coords }} class="is-coords"{{ end }}>{{ $p.place | default $coords | default "Unknown location" }}</b>

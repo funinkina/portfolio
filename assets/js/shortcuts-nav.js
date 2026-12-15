@@ -31,18 +31,6 @@
       e.preventDefault();
       e.stopPropagation();
       window.location.href = `https://${location.hostname}/tags`;
-    } else if (key === "i") {
-      e.preventDefault();
-      e.stopPropagation();
-      const inputs = document.querySelectorAll("input");
-      for (let i = 0; i < inputs.length; i++) {
-        if (inputs[i].offsetParent !== null) {
-          inputs[i].selectionStart = inputs[i].selectionEnd =
-            inputs[i].value.length;
-          inputs[i].focus();
-          break;
-        }
-      }
     }
     return false;
   });

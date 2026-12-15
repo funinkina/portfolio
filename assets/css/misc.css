@@ -12,17 +12,16 @@
 
 /* READING PROGRESS BAR */
 #reading-progress {
-  position: absolute;
-  bottom: 0;
+  position: fixed;
+  top: 0;
   left: 0;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--complimentary) 40%, transparent), var(--complimentary));
-  box-shadow: 0 0 8px color-mix(in srgb, var(--complimentary) 60%, transparent);
+  background: var(--text);
   transform: scaleX(var(--p, 0));
   transform-origin: 0 50%;
   pointer-events: none;
-  z-index: 1;
+  z-index: 1000;
 }
 
 /* scroll-driven on the compositor; js in header.html only runs without it */
@@ -203,7 +202,7 @@
 /* PRINT STYLES */
 @media print {
 
-  .pill-nav,
+  .mobile-toc-toggle,
   #reading-progress,
   #terminal-overlay,
   .single-share-button,
@@ -328,4 +327,116 @@
 
 .md-tabs input[type="radio"]:checked+label+.md-tabs-content {
   display: block;
+}
+/* ⌘K PALETTE (markup in footer.html, behaviour in palette.js) */
+.palette {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: min(28rem, calc(100dvh - 4rem));
+  margin: 14vh auto auto;
+  padding: 0;
+  border: 2px solid var(--card-border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--card-shadow);
+  color: var(--text-2);
+  overflow: hidden;
+}
+
+.palette[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.palette::backdrop {
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
+.palette input {
+  margin: 0;
+  padding: 0.95rem 1.1rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+}
+
+.palette ul {
+  flex: 1;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.palette li {
+  margin: 0;
+  padding: 0;
+}
+
+.palette a,
+.palette a:visited {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.7rem;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.palette a span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette small {
+  flex: none;
+  font-size: 0.75rem;
+  color: var(--text-3);
+}
+
+.palette li[aria-selected] a {
+  background: var(--glass-2);
+}
+
+.palette-empty {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  font-size: 0.85rem;
+  color: var(--text-3);
+}
+
+.palette-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0.5rem 1.1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.72rem;
+  color: var(--text-3);
+}
+
+.palette-hint {
+  gap: 1rem;
+}
+
+.palette-hint kbd {
+  margin-right: 0.2rem;
+}
+
+.footer-shortcuts:has(kbd) {
+  cursor: pointer;
+}
+
+.palette input::-webkit-search-cancel-button {
+  display: none;
 }
