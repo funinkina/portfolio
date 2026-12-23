@@ -12,7 +12,7 @@
     max-width: 20rem;
     padding: 0.75rem 0.85rem;
     border-radius: 12px;
-    background: #fff;
+    background: var(--card);
     border: 2px solid var(--card-border);
     box-shadow: var(--card-shadow);
     font-size: 0.82rem;
@@ -478,7 +478,7 @@
 .sc.sc-photo {
     width: 220px;
     border-radius: 14px;
-    background: #fff;
+    background: var(--card);
 }
 
 .sc-photo img {
@@ -497,7 +497,7 @@
     width: 270px;
     padding: 3px;
     border-radius: 12px;
-    background: #fff;
+    background: var(--card);
 }
 
 .sc-photos img {
@@ -637,4 +637,30 @@
 
 .hc-clock .hc-text {
     margin-top: 0.3rem;
+}
+
+/* dark theme: a softer outline, and each profile card in its own site's dark colours */
+@media screen {
+    [data-theme="dark"] {
+        --card-border: #5a554b;
+        --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.3), 0 10px 28px -8px rgba(0, 0, 0, 0.7);
+
+        .sc-x { background: #000; color: #e7e9ea; }
+        .sc-x .sc-avatar { border-color: #000; }
+        .sc-x :is(.sc-handle, .sc-meta) { color: #71767b; }
+
+        .sc-li { background: #1b1f23; color: rgba(255, 255, 255, 0.9); }
+        .sc-li .sc-avatar { border-color: #1b1f23; }
+        .sc-li .sc-shield { color: rgba(255, 255, 255, 0.75); }
+        .sc-li :is(.sc-pronouns, .sc-loc) { color: rgba(255, 255, 255, 0.6); }
+        .sc-li :is(.sc-link, .sc-conn) { color: #71b7fb; }
+
+        .sc-gh { background: #0d1117; color: #f0f6fc; }
+        .sc-gh .sc-avatar { box-shadow: 0 0 0 1px rgba(240, 246, 252, 0.15); }
+        .sc-gh :is(.sc-handle, .sc-meta) { color: #9198a1; }
+        .sc-gh .sc-meta b { color: #f0f6fc; }
+
+        .sc.sc-gm { background: #1f1f1f; color: #e3e3e3; }
+        .sc-gm :is(.sc-brand, .sc-handle) { color: #c4c7c5; }
+    }
 }

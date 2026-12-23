@@ -10,6 +10,10 @@
   list-style: none;
 }
 
+.tiles li {
+  margin: 0;
+}
+
 .tile {
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   position: relative;
@@ -87,12 +91,6 @@
   font-family: var(--font);
   font-size: 1.05rem;
   font-weight: 400;
-}
-
-.tile-cap b.is-coords {
-  font-family: var(--mono);
-  font-size: 0.85rem;
-  color: var(--green);
 }
 
 .tile:hover img,

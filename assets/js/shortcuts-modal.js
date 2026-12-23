@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   document.addEventListener('keydown', function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (document.activeElement.isContentEditable) return;
+    if (document.activeElement.tagName === 'INPUT' || document.querySelector('dialog[open]')) return;
 
     if (e.key === '/') {
       e.preventDefault();
@@ -29,9 +31,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       return;
     }
-
-    if (document.activeElement.isContentEditable) return;
-    if (document.activeElement.tagName === 'INPUT') return;
 
     if (e.key === 'Escape' && modal.classList.contains('open')) {
       e.preventDefault();

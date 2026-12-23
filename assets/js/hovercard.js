@@ -1,5 +1,6 @@
 // Hover cards: [data-card] elements carry a <template class="hc">; one shared
-// box shows it beside the cursor while the pointer stays over the element.
+// box shows it while the pointer stays over the element: beside the home column when
+// the window has room there, else beside the cursor.
 // Keyboard focus pins the card under the element. Touch-only devices: tapping a
 // card outside a link opens it as a popup (work rows add their full details and
 // don't expand); links still navigate.
@@ -21,11 +22,21 @@
     if (more) box.append(more.cloneNode(true));
   }
 
+  // wide windows: [left, top] beside the home column, level with the row, so the card covers nothing
+  function dock(w, h) {
+    var home = !touch && cur.closest(".home");
+    var l = home ? home.getBoundingClientRect().right + 24 : Infinity;
+    if (l + w > innerWidth - EDGE) return null;
+    return [l, Math.max(EDGE, Math.min(cur.getBoundingClientRect().top - 10, innerHeight - EDGE - h))];
+  }
+
   function place() {
     raf = 0;
     if (!cur) return;
-    var w = box.offsetWidth, h = box.offsetHeight, l, t;
-    if (pinned) { // below the element, else above it, else pinned to the top (it scrolls)
+    var w = box.offsetWidth, h = box.offsetHeight, l, t, side = dock(w, h);
+    if (pinned && side) {
+      l = side[0]; t = side[1];
+    } else if (pinned) { // below the element, else above it, else pinned to the top (it scrolls)
       var r = pinned.getBoundingClientRect();
       l = touch ? 0 : Math.min(r.left, innerWidth - EDGE - w);
       t = r.bottom + EDGE;
@@ -36,6 +47,7 @@
       if (l + w > innerWidth - EDGE) l = x - GAP - w; // flip left near the right edge
       if (t + h > innerHeight - EDGE) t = y - GAP - h; // flip up near the bottom
       l = Math.max(EDGE, l); t = Math.max(EDGE, t);
+      if (side) { l = side[0]; t = side[1]; }
       if (px === null || calm) { px = l; py = t; }
       else { px += (l - px) * 0.35; py += (t - py) * 0.35; }
       if (Math.abs(l - px) + Math.abs(t - py) > 0.5) raf = requestAnimationFrame(place);

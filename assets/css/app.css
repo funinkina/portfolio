@@ -41,5 +41,3 @@
    --color-table-th: var(--table-th);
    --color-table-tr: var(--table-tr);
 }
-
-@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));

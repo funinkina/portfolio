@@ -7,11 +7,10 @@
     if (document.activeElement.tagName == "INPUT") {
       return false;
     }
-    if (e.altKey || e.ctrlKey || e.shiftKey) {
+    if (e.altKey || e.ctrlKey || e.shiftKey || e.metaKey) {
       return false;
     }
-    var shortcutsModal = document.getElementById('shortcuts-modal');
-    if (shortcutsModal && shortcutsModal.classList.contains('open')) {
+    if (document.querySelector('.shortcuts-modal.open, dialog[open]')) {
       return false;
     }
     var key = e.key;

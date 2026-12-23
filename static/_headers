@@ -1,5 +1,6 @@
 /css/*
   Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: https://giscus.app
 /js/*
   Cache-Control: public, max-age=31536000, immutable
 /fonts/*

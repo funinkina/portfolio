@@ -39,7 +39,7 @@
             style="background: {{ index .Colors 0 }}"
             alt="{{ $p.alt }}" loading="{{ cond (lt $i 6) "eager" "lazy" }}" decoding="async">
         <span class="tile-cap" aria-hidden="true">
-            <b{{ if and (not $p.place) $coords }} class="is-coords"{{ end }}>{{ $p.place | default $coords | default "Unknown location" }}</b>
+            {{- with $p.place | default $coords }}<b>{{ . }}</b>{{ end }}
             <span>{{ delimit $quick " · " }}</span>
         </span>
     </button>
@@ -50,8 +50,8 @@
         {{- with $p.place }}
         <h2>{{ . }}</h2>
         {{- with $link }}<p class="shot-coords">{{ . }}</p>{{ end }}
-        {{- else }}
-        <h2{{ with $link }} class="shot-coords"{{ end }}>{{ $link | default "Unknown location" }}</h2>
+        {{- else with $link }}
+        <h2 class="shot-coords">{{ . }}</h2>
         {{- end }}
         <dl>
             {{- with $x.Model }}<div><dt>Camera</dt><dd>{{ . }}</dd></div>{{ end }}

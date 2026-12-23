@@ -1,87 +1,31 @@
 .box-shortcode {
-    padding: 1.2em;
-    padding-top: 1em;
-    line-height: 1.5em;
-    margin-top: 1.4em;
-    margin-bottom: 1.4em;
+    --tone: #3b82c4; /* info */
+    margin: 1.4em 0;
+    padding: 0.9em 1.1em;
+    border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
     border-radius: var(--r-card);
-    background: #f3ebe850;
-}
-
-.box-shortcode p {
-    color: var(--code-background);
-    font-weight: 300;
-    font-size: 1.2rem;
-}
-
-.box-shortcode ul {
-    color: var(--code-background);
-    font-weight: 300;
-    margin: 0;
-}
-
-.box-shortcode code {
-    color: var(--text);
-}
-
-.box-title {
-    margin: -10px;
-    padding: 4px 18px;
-    border-radius: 0px 3px 0 0;
-    font-weight: 700;
-    color: var(--code-background);
-    background: #6ab0de;
-}
-
-.box-shortcode.warning .box-title {
-    background: #ff9090;
+    background: color-mix(in srgb, var(--tone) 9%, var(--bg));
 }
 
 .box-shortcode.warning {
-    background: #c06b6b;
-}
-
-.box-shortcode.info .box-title {
-    background: #7fccff;
-}
-
-.box-shortcode.info {
-    background: #c2dcee;
-}
-
-.box-shortcode.important .box-title {
-    background: #6e6a26;
+    --tone: #d0524f;
 }
 
 .box-shortcode.important {
-    background: #ffe081;
-}
-
-.box-shortcode.tip .box-title {
-    background: #85e585;
+    --tone: #c98a12;
 }
 
 .box-shortcode.tip {
-    background: #79d279;
+    --tone: #3f9a4f;
 }
 
-.icon-box {
-    display: inline-flex;
-    align-self: center;
-    margin-right: 4px;
-}
-
-.icon-box img,
 .icon-box svg {
-    height: 1em;
-    width: 1em;
-    fill: var(--code-background);
-}
-
-.icon-box img,
-.icon-box.baseline svg {
-    top: 0.125em;
     position: relative;
+    top: 0.125em;
+    width: 1em;
+    height: 1em;
+    margin-right: 0.3em;
+    fill: var(--tone);
 }
 
 .box-shortcode p:first-of-type {

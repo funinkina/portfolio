@@ -139,7 +139,7 @@
   #TableOfContents {
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - 4rem);
+    max-height: calc(100vh - 8rem); /* clear of the theme button */
     overflow-y: auto;
     scrollbar-width: none;
   }

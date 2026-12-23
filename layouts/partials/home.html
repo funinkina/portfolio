@@ -115,7 +115,7 @@
       {{- $featured := slice }}{{ range hugo.Data.highlights.items }}{{ $featured = $featured | append .url }}{{ end }}
       <li><span class="when">more</span>
         <span class="inline-list">
-          {{- range $i, $p := where .RegularPages.ByDate.Reverse "RelPermalink" "not in" $featured }}{{ if $i }}&nbsp;<span class="dot">·</span> {{ end }}<a href="{{ $p.RelPermalink }}" data-card>{{ partial "hovercard.html" (dict "image" (partial "cover.html" $p) "title" $p.Title "sub" (delimit (first 3 ($p.Params.tags | default slice)) " · ") "text" ($p.Params.subtitle | default $p.Description) "meta" (lower ($p.Date.Format "Jan 2006"))) }}{{ lower $p.Title }}</a>{{ end -}}
+          {{- range $i, $p := where .RegularPages.ByDate.Reverse "RelPermalink" "not in" $featured }}{{ if $i }}, {{ end }}<a href="{{ $p.RelPermalink }}" data-card>{{ partial "hovercard.html" (dict "image" (partial "cover.html" $p) "title" $p.Title "sub" (delimit (first 3 ($p.Params.tags | default slice)) " · ") "text" ($p.Params.subtitle | default $p.Description) "meta" (lower ($p.Date.Format "Jan 2006"))) }}{{ lower $p.Title }}</a>{{ end -}}
         </span></li>
       {{- end }}
     </ol>

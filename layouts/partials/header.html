@@ -1,6 +1,6 @@
 {{- $article := and .IsPage (not .Params.wide) -}}
 <!DOCTYPE html>
-<html lang="{{ .Site.Language.Locale }}" data-theme="light">
+<html lang="{{ .Site.Language.Locale }}">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -85,7 +85,28 @@
     <meta name="twitter:creator" content="@funinkina" />
 
     <meta name="theme-color" content="#fbfaf7" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+    // Theme: the visitor's choice (theme.js), else the system's. Set before first paint;
+    // rechecked when either changes, or when a page comes back from cache or prerender.
+    (function () {
+      var root = document.documentElement, dark = matchMedia("(prefers-color-scheme: dark)");
+      window.applyTheme = function () {
+        var theme;
+        try { theme = localStorage.getItem("theme-choice"); } catch (e) {}
+        theme = theme || (dark.matches ? "dark" : "light");
+        if (root.dataset.theme === theme) return;
+        root.dataset.theme = theme;
+        document.querySelector("meta[name=theme-color]").content = theme === "dark" ? "#171613" : "#fbfaf7";
+        dispatchEvent(new Event("themechange"));
+      };
+      applyTheme();
+      dark.addEventListener("change", applyTheme);
+      addEventListener("storage", applyTheme);
+      addEventListener("pageshow", applyTheme);
+      document.addEventListener("prerenderingchange", applyTheme);
+    })();
+    </script>
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title"
       content="{{ .Site.Title }} by funinkina" />

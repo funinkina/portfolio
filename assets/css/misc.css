@@ -89,12 +89,19 @@
 /* SHORTCUTS MODAL (content/header/list inlined in footer.html; JS .open state,
    overlay bg/backdrop, and the .shortcuts-modal-close ease-timed transition kept) */
 .shortcuts-modal {
-  background: rgba(0, 0, 0, 0.6);
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s ease;
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
+}
+
+.shortcuts-modal-content {
+  border: 2px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--card-shadow);
 }
 
 .shortcuts-modal.open {
@@ -117,8 +124,8 @@
 /* SHORTCUTS TOAST */
 .shortcuts-toast {
   position: fixed;
-  bottom: 3rem;
-  right: 2rem;
+  bottom: 4.5rem; /* above the theme button */
+  right: 1.25rem;
   background: var(--glass-2);
   border: 1px solid var(--line);
   border-radius: var(--r-ctl);
@@ -202,7 +209,9 @@
 /* PRINT STYLES */
 @media print {
 
-  .mobile-toc-toggle,
+  .back-link,
+  .theme-toggle,
+  .shortcuts-toast,
   #reading-progress,
   #terminal-overlay,
   .single-share-button,
@@ -337,7 +346,7 @@
   padding: 0;
   border: 2px solid var(--card-border);
   border-radius: 14px;
-  background: #fff;
+  background: var(--card);
   box-shadow: var(--card-shadow);
   color: var(--text-2);
   overflow: hidden;
@@ -349,7 +358,7 @@
 }
 
 .palette::backdrop {
-  background: rgba(255, 255, 255, 0.55);
+  background: color-mix(in srgb, var(--bg) 55%, transparent);
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
@@ -405,7 +414,7 @@
 }
 
 .palette li[aria-selected] a {
-  background: var(--glass-2);
+  background: var(--hover-bg);
 }
 
 .palette-empty {

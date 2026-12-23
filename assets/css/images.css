@@ -4,6 +4,8 @@ img {
 }
 
 main img {
+  height: auto; /* the attributes only reserve the space */
+  object-fit: contain; /* tall ones stop at max-height without stretching */
   border-radius: var(--r-ctl);
 }
 

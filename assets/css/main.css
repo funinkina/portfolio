@@ -24,13 +24,17 @@
 
 /* TOKENS
    New names drive the design; the legacy names below them keep the older
-   partial CSS files (code, toc, tables, box…) working. */
-:root {
+   partial CSS files (code, toc, tables, box…) working. The resume sheet repeats
+   the light set, so it stays white paper in the dark theme. */
+:root,
+.resume-paper {
+    color-scheme: light;
     --font:
         "Switzer", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
     --mono: "SF Mono", "Fira Code", ui-monospace, Menlo, monospace;
 
     --bg: #fbfaf7; /* warm paper */
+    --card: #fff; /* hover cards, search, shortcuts */
     /* paper grain: a tiny tiled SVG noise, dark specks at a few percent */
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.14'/%3E%3C/svg%3E");
     --text: #1a1a1a;
@@ -84,8 +88,32 @@
     --aero-shadow: none;
 }
 
+/* the same paper at night; header.html sets data-theme. Print always uses the light set */
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #171613;
+        --card: #211f1b;
+        --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.1'/%3E%3C/svg%3E");
+        --text: #ece8df;
+        --text-2: #b5afa3;
+        --text-3: #958f83;
+        --green: #ece8df;
+        --green-ink: #171613;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.18);
+        --glass-2: #26241f;
+        --hover-bg: #332f29;
+        --float-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.6);
+        --code: #ece8df;
+        --code-background: #1e1c18;
+        --code-hl: rgba(255, 255, 255, 0.08);
+        --table-th: #26241f;
+    }
+}
+
 ::selection {
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: var(--line-strong);
 }
 
 /* BASE */
@@ -225,7 +253,7 @@ details {
 
 mark {
     background: #fff3a6;
-    color: inherit;
+    color: #1a1a1a;
     padding: 0 3px;
     border-radius: 3px;
 }
@@ -529,9 +557,6 @@ footer {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    font-family: var(--mono);
-    font-size: 0.72rem;
-    color: var(--text-3);
     user-select: none;
 }
 
@@ -572,6 +597,8 @@ footer .pill .material-symbols-outlined {
 }
 
 .colophon summary {
+    display: flex;
+    justify-content: center;
     list-style: none;
     cursor: pointer;
 }
@@ -814,12 +841,6 @@ body:has(.home) {
 .rows .inline-list a:hover {
     color: var(--text);
 }
-
-.inline-list .dot {
-    margin: 0 0.1em;
-    color: var(--text-3);
-}
-
 
 .rows a.post {
     font-weight: 400;
@@ -1138,7 +1159,7 @@ span.inline-logo svg {
 
 .local-time::before {
     content: "·";
-    margin-right: 0.4rem;
+    margin: 0 0.4rem;
 }
 
 /* page navigations cross-fade; post titles morph from list row to heading */

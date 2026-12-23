@@ -34,7 +34,7 @@
     img.width = t.getAttribute('width');
     img.height = t.getAttribute('height');
     spec.innerHTML = tiles[i].nextElementSibling.innerHTML;
-    status.textContent = spec.querySelector('.shot-idx').textContent + ', ' + spec.querySelector('h2').textContent;
+    status.textContent = [].map.call(spec.querySelectorAll('.shot-idx, h2'), function (e) { return e.textContent; }).join(', ');
     var full = new Image();
     full.src = tiles[i].dataset.full;
     full.decode().then(function () { if (cur === i) img.src = full.src; }, function () {});

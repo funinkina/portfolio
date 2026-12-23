@@ -32,7 +32,8 @@
 </aside>
 {{ end }}
 
-<main>{{ .Content }}</main>
+{{- /* short inline code never breaks at a hyphen; longer code may still wrap */}}
+<main>{{ .Content | replaceRE `<code>([^<\n]{1,30})</code>` `<code class="whole">$1</code>` | safeHTML }}</main>
 
 {{ if or (and (eq .Section "blog") .Params.tags) (eq .Section "projects") }}
 <section class="post-end">
@@ -45,7 +46,8 @@
   var base = window.location.origin;
   function themeUrl() {
     var local = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
-    return local ? 'light' : base + '/css/giscus-light.css';
+    var theme = document.documentElement.dataset.theme || 'light';
+    return local ? theme : base + '/css/comments-' + theme + '.css';
   }
   var el = document.createElement('script');
   el.src = 'https://giscus.app/client.js';
@@ -64,6 +66,14 @@
   el.crossOrigin = 'anonymous';
   el.async = true;
   document.body.appendChild(el);
+
+  addEventListener('themechange', function () {
+    var frame = document.querySelector('iframe.giscus-frame');
+    if (!frame) el.dataset.theme = themeUrl();
+    else if (frame.classList.contains('giscus-frame--loading')) // not listening yet
+      frame.src = frame.src.replace(/theme=[^&]*/, 'theme=' + encodeURIComponent(themeUrl()));
+    else frame.contentWindow.postMessage({ giscus: { setConfig: { theme: themeUrl() } } }, 'https://giscus.app');
+  });
 })();
 </script>
 

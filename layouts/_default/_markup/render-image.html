@@ -6,7 +6,11 @@
 {{- if $img -}}
   {{- $ext := path.Ext $path | lower -}}
   {{- if or (eq $ext ".svg") (eq $ext ".gif") (eq $ext ".webp") -}}
-<img src="{{ $img.RelPermalink }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy">
+    {{- /* size up front, so text below doesn't jump when it loads; Hugo can't measure SVGs */ -}}
+    {{- $size := slice -}}
+    {{- if ne $ext ".svg" }}{{ $size = slice $img.Width $img.Height -}}
+    {{- else }}{{ with findRESubmatch `viewBox="0 0 ([\d.]+) ([\d.]+)"` $img.Content 1 }}{{ $size = after 1 (index . 0) }}{{ end }}{{ end -}}
+<img src="{{ $img.RelPermalink }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $size }} width="{{ index . 0 }}" height="{{ index . 1 }}"{{ end }} loading="lazy">
   {{- else -}}
     {{- $webp     := $img.Resize "800x webp" -}}
     {{- $fallback := $img.Resize "800x" -}}
