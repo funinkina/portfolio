@@ -31,6 +31,7 @@
       "scroll",
       window.throttle(scrollCallback, 200),
     );
+    scrollCallback(); // a reload or #link lands mid-page
   }
   setTimeout(scrollHandler, 100);
 })();

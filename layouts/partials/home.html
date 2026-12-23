@@ -24,11 +24,6 @@
 {{- end -}}
 
 <div class="home">
-  <nav class="section-index" aria-label="Sections">
-    {{- range slice "intro" "work" "projects" "writing" }}
-    <a href="#{{ . }}"><span>{{ . }}</span></a>
-    {{- end }}
-  </nav>
   <section class="home-intro" id="intro">
     <header class="home-head">
       <h1 data-card tabindex="0"><template class="hc"><div class="sc sc-photo"><img src="{{ ((resources.Get .Site.Params.avatar).Fill "480x480 webp").RelPermalink }}" alt=""></div></template>{{ .Site.Params.author }}</h1>
@@ -80,7 +75,6 @@
       reach out on {{ $link.twitter | safeHTML }}, {{ $link.email | safeHTML }} or {{ $link.linkedin | safeHTML }}
       <span class="dot">·</span> {{ $link.github | safeHTML }}
     </p>
-    <a class="scroll-cue" href="#work"><span class="mouse" aria-hidden="true"></span>scroll</a>
   </section>
 
   <section id="work">
@@ -142,4 +136,9 @@
     {{- end }}
 
   </section>
+  <nav class="section-index" aria-label="Sections">
+    {{- range $i, $s := slice "intro" "work" "projects" "writing" }}
+    {{ if $i }}<span class="dot" aria-hidden="true">·</span>{{ end }}<a href="#{{ $s }}">{{ $s }}</a>
+    {{- end }}
+  </nav>
 </div>

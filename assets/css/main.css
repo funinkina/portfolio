@@ -30,7 +30,9 @@
         "Switzer", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
     --mono: "SF Mono", "Fira Code", ui-monospace, Menlo, monospace;
 
-    --bg: #fbfaf7; /* warm paper; grain on html below */
+    --bg: #fbfaf7; /* warm paper */
+    /* paper grain: a tiny tiled SVG noise, dark specks at a few percent */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.14'/%3E%3C/svg%3E");
     --text: #1a1a1a;
     --text-2: #5c5c5c;
     --text-3: #737373;
@@ -90,8 +92,7 @@
 html {
     color: var(--text);
     background-color: var(--bg);
-    /* paper grain: a tiny tiled SVG noise, dark specks at a few percent */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.14'/%3E%3C/svg%3E");
+    background-image: var(--grain);
     font-family: var(--font);
     font-size: 16px;
     line-height: 1.6;
@@ -628,7 +629,7 @@ footer .pill .material-symbols-outlined {
    reaches the middle and out as it leaves, so only one is readable at a time. */
 html:has(.home) {
     scroll-snap-type: y mandatory;
-    scrollbar-width: none; /* the section index is the scroll indicator, and an overlay scrollbar would cover it */
+    scrollbar-width: none; /* the section index is the scroll indicator */
 }
 
 html:has(.home)::-webkit-scrollbar {
@@ -651,113 +652,53 @@ body:has(.home) {
     scroll-snap-stop: always; /* a fast flick still stops at the next section */
 }
 
-/* section index: ticks flush against the right edge, the current one longer and
-   darker. A hovered tick grows leftward from the edge; hovering any shows all names. */
+/* section index: a line of names along the bottom of the column. Sticky at the end
+   of .home, so it stays in view and scrolls away with it when the footer arrives. */
 .section-index {
-    position: fixed;
-    top: 50%;
-    right: 0;
+    position: sticky;
+    bottom: 0;
     z-index: 900;
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    translate: 0 -50%;
+    align-items: center;
+    margin: -3.5rem 0 0 -0.6rem; /* up over the last section's bottom padding; left by a link's padding */
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    font-size: 0.85rem;
+    color: var(--text-3);
+}
+
+/* paper fading in behind the line, for rows of a tall section passing under it */
+.section-index::before {
+    content: "";
+    position: absolute;
+    inset: -1rem 0 0;
+    z-index: -1;
+    background: var(--grain) var(--bg);
+    -webkit-mask: linear-gradient(transparent, #000 1.75rem);
+    mask: linear-gradient(transparent, #000 1.75rem);
+    pointer-events: none;
+}
+
+/* a row reached by keyboard stops above the line, not under it */
+.home .rows :is(a, summary) {
+    scroll-margin-bottom: 5rem;
 }
 
 .section-index a,
 .section-index a:visited {
-    display: flex;
-    flex-direction: row-reverse;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 24px; /* WCAG target size */
-    padding: 0 0 0 0.5rem; /* left padding widens the hover target */
-    font-size: 0.78rem;
-    line-height: 1;
-    color: var(--text-3);
+    padding: 0 0.6rem;
+    line-height: 44px; /* touch target */
+    color: inherit;
     text-decoration: none;
-    transition: color 0.2s ease, padding 0.25s ease;
-}
-
-.section-index a::before {
-    content: "";
-    width: 0.75rem;
-    height: 2px;
-    border-radius: 1px 0 0 1px;
-    background: var(--text-3); /* 3:1 against white */
-    transition: width 0.25s ease, background-color 0.25s ease;
-}
-
-.section-index a[aria-current]::before {
-    width: 1.4rem;
-    background: var(--text);
-}
-
-.section-index span {
-    opacity: 0;
-    translate: 0.3rem 0;
-    transition: opacity 0.2s ease, translate 0.2s ease;
+    transition: color 0.2s ease;
 }
 
 .section-index a:hover,
-.section-index a:focus-visible {
-    padding-block: 0.3rem;
-}
-
-/* phones and tablets: a quiet position indicator, no labels */
-@media (max-width: 999px), (hover: none) {
-    .section-index {
-        pointer-events: none;
-    }
-
-    .section-index span {
-        display: none;
-    }
-
-    .section-index a::before {
-        width: 0.5rem;
-        opacity: 0.6;
-    }
-
-    .section-index a[aria-current]::before {
-        width: 0.9rem;
-        opacity: 1;
-    }
-}
-
-.section-index:has(a:hover, a:focus-visible) a::before {
-    width: 1.25rem;
-}
-
-.section-index:has(a:hover, a:focus-visible) a[aria-current]::before {
-    width: 1.7rem;
-}
-
-.section-index:has(a:hover, a:focus-visible) a:is(:hover, :focus-visible)::before {
-    width: 2.2rem;
-}
-
-.section-index:has(a:hover, a:focus-visible) span {
-    opacity: 1;
-    translate: 0 0;
-}
-
-.section-index a:hover {
+.section-index a[aria-current] {
     color: var(--text);
-    text-decoration: none;
 }
 
 .section-index a[aria-current] {
-    font-weight: 600;
-    color: var(--text);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .section-index a,
-    .section-index a::before,
-    .section-index span {
-        transition: none;
-    }
+    font-weight: 500;
 }
 
 .home > section > :first-child {
@@ -767,64 +708,6 @@ body:has(.home) {
 /* the footer is the last snap point, so it stays reachable */
 .home ~ footer {
     scroll-snap-align: end;
-}
-
-/* scroll cue: a mouse outline whose wheel dot rolls up, like a scroll-down flick */
-.scroll-cue,
-.scroll-cue:visited {
-    position: absolute;
-    left: 0;
-    bottom: 6rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.02em;
-    color: var(--text-3);
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-.scroll-cue:hover {
-    color: var(--text);
-}
-
-.mouse {
-    position: relative;
-    width: 15px;
-    height: 23px;
-    border: 1.5px solid currentColor;
-    border-radius: 8px;
-}
-
-.mouse::after {
-    content: "";
-    position: absolute;
-    top: 4px;
-    left: 50%;
-    width: 2px;
-    height: 4px;
-    margin-left: -1px;
-    border-radius: 1px;
-    background: currentColor;
-    animation: wheel 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@keyframes wheel {
-    0% {
-        opacity: 0;
-        translate: 0 9px;
-    }
-
-    25% {
-        opacity: 1;
-    }
-
-    70%,
-    100% {
-        opacity: 0;
-        translate: 0 0;
-    }
 }
 
 @supports (animation-timeline: view()) {
@@ -1051,7 +934,6 @@ span.inline-logo svg {
 
 .home-intro > :nth-child(2) { animation-delay: 0.08s; }
 .home-intro > :nth-child(3) { animation-delay: 0.16s; }
-.home-intro > .scroll-cue { animation-delay: 0.6s; }
 
 @keyframes rise {
     from {
@@ -1223,7 +1105,6 @@ span.inline-logo svg {
 
 @media (prefers-reduced-motion: reduce) {
     .home-intro > *,
-    .mouse::after,
     .work details[open] .work-more,
     .work-what::after {
         animation: none;
